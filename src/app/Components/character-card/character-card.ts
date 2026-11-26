@@ -2,12 +2,20 @@
 
 import { NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ConfirmDeleteDirective } from '../../Shared/Directives/confirm-delete-directive';
+import { HoverHighlightDirective } from '../../Shared/Directives/hover-highlight-directive';
 import { Character } from '../../Shared/Models/character-data';
 import { removeEvent } from '../../Shared/Models/remove-event-data';
-import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink, TitleCasePipe],
+  imports: [
+    NgOptimizedImage,
+    RouterLink,
+    TitleCasePipe,
+    HoverHighlightDirective,
+    ConfirmDeleteDirective,
+  ],
   selector: 'app-character-card',
   styleUrl: './character-card.scss',
   templateUrl: './character-card.html',

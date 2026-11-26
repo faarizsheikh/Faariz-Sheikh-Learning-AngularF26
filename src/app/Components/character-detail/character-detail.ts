@@ -3,6 +3,7 @@
 import { DecimalPipe, NgOptimizedImage, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HoverHighlightDirective } from '../../Shared/Directives/hover-highlight-directive';
 import { CharacterStatusPipe } from '../../Shared/Pipes/character-status-pipe';
 import { TruncatePipe } from '../../Shared/Pipes/truncate-pipe';
 import { CharacterService } from '../../Shared/Services/character-service';
@@ -16,6 +17,7 @@ import { CharacterService } from '../../Shared/Services/character-service';
     CharacterStatusPipe,
     TruncatePipe,
     UpperCasePipe,
+    HoverHighlightDirective,
   ],
   selector: 'app-character-detail',
   styleUrl: './character-detail.scss',

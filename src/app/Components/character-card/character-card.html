@@ -1,6 +1,6 @@
 <!-- CHARACTER CARD COMPONENT TEMPLATE (character-card.component.html): -->
 
-<div class="character-card">
+<div class="character-card" appHoverHighlight>
   <div class="card-header">
     @if (isFirst() || isLast()) {
       <p [class]="'count-lbl ' + (isFirst() ? 'first-lbl' : 'last-lbl')">
@@ -57,7 +57,14 @@
   </div>
 
   <div class="card-footer">
-    <button class="remove-btn" (click)="removeCharacter()">Remove</button>
+    <button
+      class="remove-btn"
+      type="button"
+      appConfirm="Are you sure you want to remove this character?"
+      (confirmed)="removeCharacter()"
+    >
+      Remove
+    </button>
     <button class="view-btn" [routerLink]="['/characters', character().id, 'view']">View</button>
     <button class="edit-btn" [routerLink]="['/characters', character().id, 'edit']">Edit</button>
   </div>
