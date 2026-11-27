@@ -156,3 +156,9 @@ what the router does with a page when you leave it?**
 When you navigate back to the character list using the custom back button or the browser's
 back button, it triggers `ngOnDestroy()`. This demonstrates that Angular Router destroys the
 current routed component when navigating away from its route, allowing cleanup logic execution.
+
+## localStorage
+
+I used localStorage to save the characters that the user selects and their preferred sorting order.
+Now, the characters chosen to be saved stay saved even after refreshing the page or reopening the browser.
+I only store the character ids and sorting preference because the character information can be loaded from the API again.

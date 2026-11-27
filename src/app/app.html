@@ -26,6 +26,8 @@
         {{ editGuardService.guardEnabled() ? 'Unlock' : 'Lock' }} Editing
       </button>
 
+      <a routerLink="/saved">Saved Characters</a>
+
       <!-- GLOBAL LOADING INDICATOR: -->
       @if (loadingService.isLoading()) {
         <p class="loading-indicator" role="status">Loading...</p>

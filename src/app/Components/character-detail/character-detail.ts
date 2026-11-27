@@ -7,6 +7,7 @@ import { HoverHighlightDirective } from '../../Shared/Directives/hover-highlight
 import { CharacterStatusPipe } from '../../Shared/Pipes/character-status-pipe';
 import { TruncatePipe } from '../../Shared/Pipes/truncate-pipe';
 import { CharacterService } from '../../Shared/Services/character-service';
+import { SavedService } from '../../Shared/Services/saved-service';
 
 @Component({
   imports: [
@@ -26,6 +27,7 @@ import { CharacterService } from '../../Shared/Services/character-service';
 export class CharacterDetail implements OnInit, OnDestroy {
   id = input.required<string>(); // Receives the route parameter.
   private characterService = inject(CharacterService);
+  private savedService = inject(SavedService);
 
   private openedAt = 0;
   private openedCharName = '';
@@ -41,6 +43,12 @@ export class CharacterDetail implements OnInit, OnDestroy {
   character = computed(() =>
     this.characterService.charactersList().find((c) => c.id === this.id()),
   );
+
+  // Check if  the currently displayed character is saved:
+  isSaved = computed(() => {
+    const currentCharacter = this.character();
+    return currentCharacter ? this.savedService.isSaved(currentCharacter.id) : false;
+  });
 
   // Logs when we open the details page of one of the characters:
   ngOnInit(): void {
@@ -68,6 +76,7 @@ export class CharacterDetail implements OnInit, OnDestroy {
     console.log(`[lifecycle] closed: ${this.openedCharName} after ${secondsSpent} seconds`);
   }
 
+  /*
   // Change the character status:
   protected toggleStat(): void {
     const character = this.character();
@@ -75,5 +84,15 @@ export class CharacterDetail implements OnInit, OnDestroy {
 
     const newStatus = character.status === undefined ? true : character.status ? false : undefined;
     this.characterService.toggleStat(character.id, newStatus);
+  }
+*/
+
+  // Toggle the saved state of the current character:
+  protected toggleSaved(): void {
+    const currentCharacter = this.character();
+
+    if (!currentCharacter) return;
+
+    this.savedService.toggle(currentCharacter.id);
   }
 }

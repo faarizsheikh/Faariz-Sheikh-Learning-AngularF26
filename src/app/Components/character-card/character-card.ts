@@ -9,16 +9,16 @@ import { Character } from '../../Shared/Models/character-data';
 import { removeEvent } from '../../Shared/Models/remove-event-data';
 
 @Component({
-  imports: [
-    NgOptimizedImage,
-    RouterLink,
-    TitleCasePipe,
-    HoverHighlightDirective,
-    ConfirmDeleteDirective,
-  ],
+  imports: [NgOptimizedImage, RouterLink, TitleCasePipe, ConfirmDeleteDirective],
   selector: 'app-character-card',
   styleUrl: './character-card.scss',
   templateUrl: './character-card.html',
+  hostDirectives: [
+    {
+      directive: HoverHighlightDirective,
+      inputs: ['appHoverHighlight: cardHighlightColor'],
+    },
+  ],
 })
 export class CharacterCard {
   character = input.required<Character>();
@@ -26,6 +26,8 @@ export class CharacterCard {
 
   isFirst = input(false);
   isLast = input(false);
+
+  confirmDelMsg = 'Are you sure you want to remove this character?\nThis action cannot be undone.';
 
   // Toggle button to emit the requested remove:
   protected removeCharacter(): void {

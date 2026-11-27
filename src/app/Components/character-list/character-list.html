@@ -37,10 +37,22 @@
 
     <div class="separator"></div>
 
-    <button class="add-btn" routerLink="/characters/add">Add</button>
+    <div class="controls">
+      <button class="add-btn" routerLink="/characters/add">Add</button>
+
+      <div class="sort-container">
+        <label for="sort-order" class="sort-lbl">Sort:</label>
+
+        <select id="sort-order" [value]="sortOrder()" (change)="changeSortOrder($event)">
+          <option value="default">Default (Original)</option>
+          <option value="name-asc">Ascending (A–Z)</option>
+          <option value="name-desc">Descending (Z–A)</option>
+        </select>
+      </div>
+    </div>
 
     @for (
-      character of characters();
+      character of sortedCharacters();
       track character.id;
       let even = $even, odd = $odd, first = $first, last = $last
     ) {
@@ -53,6 +65,7 @@
         [isFirst]="first"
         [isLast]="last"
         (removeEvent)="handleRemove($event)"
+        cardHighlightColor="#b8a45a"
       ></app-character-card>
 
       @if (last) {

@@ -54,6 +54,11 @@ export const routes: Routes = [
   { path: 'character/:id/edit', redirectTo: '/characters/:id/edit', pathMatch: 'full' },
 
   {
+    path: 'saved',
+    loadComponent: () => import('./Components/saved-list/saved-list').then((m) => m.SavedList),
+  },
+
+  {
     path: '**',
     loadComponent: () =>
       import('./Components/page-not-found/page-not-found').then((m) => m.PageNotFound),

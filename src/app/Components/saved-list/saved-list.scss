@@ -1,0 +1,17 @@
+/* -- SAVED LIST COMPONENT STYLING (saved-list.component.scss): -- */
+
+.character-card {
+  h3 {
+    text-align: center;
+  }
+
+  .card-body {
+    ul > li > a {
+      color: #1e90ff;
+
+      &:hover {
+        color: #54a5f5;
+      }
+    }
+  }
+}

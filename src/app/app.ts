@@ -1,13 +1,13 @@
 // ROOT COMPONENT DEFINITION (app.ts):
 
 import { Component, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { EditGuardService } from './Shared/Services/edit-guard-service';
 import { ErrorService } from './Shared/Services/error-service';
 import { LoadingService } from './Shared/Services/loading-service';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

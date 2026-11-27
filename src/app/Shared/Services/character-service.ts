@@ -358,6 +358,7 @@ export class CharacterService {
     this.characters.update((list) => list.filter((character) => character.id !== id));
   }
 
+  /*
   // Toggle character status:
   toggleStat(id: string, status: boolean | undefined): void {
     this.characters.update((list) => {
@@ -375,4 +376,5 @@ export class CharacterService {
       return updated;
     });
   }
+   */
 }

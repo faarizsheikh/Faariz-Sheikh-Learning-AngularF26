@@ -1,0 +1,36 @@
+<!-- SAVED LIST COMPONENT TEMPLATE (saved-list.component.html): -->
+
+<div class="character-card">
+  <div class="card-header">
+    <h3 class="name">Saved Characters</h3>
+  </div>
+
+  <div class="card-body">
+    @if (isLoading()) {
+      <p>Loading saved characters...</p>
+    } @else if (savedCharacters().length > 0) {
+      <ul class="saved-list">
+        @for (character of savedCharacters(); track character.id) {
+          <li>
+            <a [routerLink]="['/characters', character.id, 'view']">
+              {{ character.firstName | titlecase }}
+              {{ character.lastName | titlecase }}
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="empty-list">
+        <h3>No saved characters yet.</h3>
+
+        <div class="content">
+          <p>Visit a character's detail page and select "Save" to add them here.</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="card-footer">
+    <button class="back-btn" routerLink="/characters">Back</button>
+  </div>
+</div>

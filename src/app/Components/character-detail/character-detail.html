@@ -96,8 +96,10 @@
 
     <div class="card-footer">
       <button class="back-btn" routerLink="/characters">Back</button>
-      <button class="toggle-btn" (click)="toggleStat()">Status</button>
       <button class="edit-btn" [routerLink]="['/characters', c.id, 'edit']">Edit</button>
+      <button class="toggle-btn" type="button" (click)="toggleSaved()">
+        {{ isSaved() ? 'Unsave' : 'Save' }}
+      </button>
     </div>
   } @else {
     <div class="empty-list">

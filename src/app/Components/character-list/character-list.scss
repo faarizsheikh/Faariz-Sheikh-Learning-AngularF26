@@ -36,6 +36,22 @@
     border-top: 0.4em solid #b8a45a;
   }
 
+  .controls {
+    display: flex;
+    justify-content: space-between;
+
+    .sort-container {
+      margin-block: 1.5rem 3.5rem;
+      align-self: center;
+
+      .sort-lbl {
+        font-size: 1.8em;
+        color: #e8dddd;
+        margin-right: 1.5rem;
+      }
+    }
+  }
+
   // CHILD COMPONENT STYLING:
   app-character-card {
     margin-bottom: 2.5em;
