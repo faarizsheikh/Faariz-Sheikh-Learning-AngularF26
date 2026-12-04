@@ -105,18 +105,22 @@ button {
     background-color: #444 !important;
   }
 
-  // Add Button Styling:
+  // Add & Toggle Button Styling:
   &.add-btn {
-    background-color: #1e90ff;
     justify-self: left;
+  }
 
+  &.add-btn,
+  &.toggle-btn {
+    background-color: #1e90ff;
     &:hover {
       background-color: #54a5f5;
     }
   }
 
-  // View Button Styling:
-  &.view-btn {
+  // View & Back Button Styling:
+  &.view-btn,
+  &.back-btn {
     background-color: #0caa83;
 
     &:hover {
@@ -133,39 +137,13 @@ button {
     }
   }
 
-  // Delete Button Styling:
-  &.remove-btn {
-    background-color: #8b0000;
-
-    &:hover {
-      background-color: #ff0000;
-    }
-  }
-
-  // Back Button Styling:
-  &.back-btn {
-    background-color: #0caa83;
-
-    &:hover {
-      background-color: #8caa83;
-    }
-  }
-
-  // Reset Button Styling:
+  // Delete & Reset Button Styling:
+  &.remove-btn,
   &.reset-btn {
     background-color: #8b0000;
 
     &:hover {
       background-color: #ff0000;
-    }
-  }
-
-  // Toggle Button Styling:
-  &.toggle-btn {
-    background-color: #1e90ff;
-
-    &:hover {
-      background-color: #54a5f5;
     }
   }
 
@@ -220,8 +198,7 @@ img {
     background-color: #b94a3b;
   }
 
-  &.supporting,
-  &.co-protagonist {
+  &.supporting {
     background-color: #777;
   }
 
