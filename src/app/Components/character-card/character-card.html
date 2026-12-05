@@ -1,6 +1,6 @@
 <!-- CHARACTER CARD COMPONENT TEMPLATE (character-card.component.html): -->
 
-<div class="character-card">
+<div class="character-card list">
   <div class="card-header">
     @if (isFirst() || isLast()) {
       <p [class]="'count-lbl ' + (isFirst() ? 'first-lbl' : 'last-lbl')">
@@ -58,7 +58,7 @@
 
   <div class="card-footer">
     <button
-      class="remove-btn"
+      class="delete-btn"
       type="button"
       [appConfirm]="confirmDelMsg"
       (confirmed)="removeCharacter()"

@@ -19,7 +19,7 @@
     background-color: #4a1018;
     border: 1px solid #c1121f;
     border-radius: 8px;
-    color: #e8dddd;
+    color: #ffffff;
 
     p {
       margin: 0;
@@ -30,17 +30,10 @@
   .dismiss-btn {
     padding: 8px 14px;
     background-color: #c1121f;
-    color: #e8dddd;
+    color: #ffffff;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-  }
-
-  /* LOADING INDICATOR: */
-  .loading-indicator {
-    color: #b8a45a;
-    font-weight: bold;
-    margin: 0;
   }
 
   // NAVBAR STYLING:
@@ -55,13 +48,15 @@
     flex-wrap: wrap;
 
     p {
-      color: #e8dddd;
       width: auto;
-      margin-block: 0.5em;
-    }
 
-    strong {
-      color: #b8a45a;
+      span.locked {
+        color: #c1121f;
+      }
+
+      span.unlocked {
+        color: #8caa83;
+      }
     }
 
     button {

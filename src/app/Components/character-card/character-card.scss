@@ -3,20 +3,14 @@
 // CARD EVEN-ODD STYLING:
 :host {
   &.first.even .card-header > .count-lbl,
-  &.last.even .card-header > .count-lbl {
-    background-color: #4a1018;
-  }
-
-  &.last.odd .card-header > .count-lbl {
-    background-color: #110f10;
-  }
-
-  &.even .card-header {
-    background-color: #110f10;
-  }
-
+  &.last.even .card-header > .count-lbl,
   &.odd .card-header {
     background-color: #4a1018;
+  }
+
+  &.last.odd .card-header > .count-lbl,
+  &.even .card-header {
+    background-color: #110f10;
   }
 }
 
@@ -32,28 +26,26 @@
     .count-lbl,
     .badge {
       font-weight: bold;
+      display: flex;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
     }
 
     .count-lbl {
       position: absolute;
-      color: gold;
+      color: #b8a45a;
       top: -2em;
       left: -1em;
       width: 3em;
       height: 3em;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       z-index: 1;
     }
 
     .badge {
-      display: flex;
       grid-column: 3;
       justify-self: end;
-      align-content: center;
-      justify-content: center;
       position: static;
       margin-right: 1em;
     }

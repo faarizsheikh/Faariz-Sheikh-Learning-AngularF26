@@ -1,6 +1,6 @@
 <!-- SAVED LIST COMPONENT TEMPLATE (saved-list.component.html): -->
 
-<div class="character-card">
+<div class="character-card saved">
   <div class="card-header">
     <h3 class="name">Saved Characters</h3>
   </div>
@@ -12,10 +12,9 @@
       <ul class="saved-list">
         @for (character of savedCharacters(); track character.id) {
           <li>
-            <a [routerLink]="['/characters', character.id, 'view']">
-              {{ character.firstName | titlecase }}
-              {{ character.lastName | titlecase }}
-            </a>
+            <a [routerLink]="['/characters', character.id, 'view']"> {{ character.id }}:</a>
+            {{ character.firstName | titlecase }}
+            {{ character.lastName | titlecase }}
           </li>
         }
       </ul>

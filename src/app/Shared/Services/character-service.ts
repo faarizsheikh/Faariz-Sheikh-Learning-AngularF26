@@ -357,24 +357,4 @@ export class CharacterService {
   removeCharacter(id: string): void {
     this.characters.update((list) => list.filter((character) => character.id !== id));
   }
-
-  /*
-  // Toggle character status:
-  toggleStat(id: string, status: boolean | undefined): void {
-    this.characters.update((list) => {
-      const index = list.findIndex((character) => character.id === id);
-
-      if (index === -1) return list;
-
-      const updated = [...list];
-
-      updated[index] = {
-        ...updated[index],
-        status,
-      };
-
-      return updated;
-    });
-  }
-   */
 }

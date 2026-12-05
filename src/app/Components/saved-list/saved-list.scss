@@ -6,12 +6,24 @@
   }
 
   .card-body {
-    ul > li > a {
-      color: #1e90ff;
+    li {
+      font-weight: bold;
 
-      &:hover {
-        color: #54a5f5;
+      &::marker {
+        color: black;
+      }
+
+      a {
+        color: #1e90ff;
+
+        &:hover {
+          color: #54a5f5;
+        }
       }
     }
+  }
+
+  .empty-list {
+    border: none;
   }
 }

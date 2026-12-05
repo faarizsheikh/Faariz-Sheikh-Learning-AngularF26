@@ -14,7 +14,7 @@
       flex-direction: column;
 
       .error {
-        color: #ff6b6b;
+        color: #b94a3b;
         font-size: 1.2em;
         margin: 0;
       }
@@ -35,7 +35,7 @@
         textarea,
         select {
           background-color: #110f10;
-          color: #e8dddd;
+          color: #ffffff;
           border: 0.2em solid #4a1018;
           border-radius: 0.5em;
           padding: 1em;
@@ -43,11 +43,28 @@
           font-family: inherit;
           width: 100%;
           box-sizing: border-box;
+
+          &:focus,
+          &:focus-visible {
+            border: 0.2rem solid #b8a45a;
+            outline-offset: 0.3rem;
+            transition: 1s ease;
+          }
         }
 
         textarea {
           min-height: 10em;
           resize: vertical;
+        }
+
+        select {
+          text-align: center;
+
+          &:has(option:first-child:checked) {
+            border-width: 4px;
+            border-style: solid;
+            border-image: linear-gradient(90deg, #ff2e90, #3d23b9) 1;
+          }
         }
 
         input[type='checkbox'] {

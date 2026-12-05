@@ -1,6 +1,6 @@
 <!-- CHARACTER FORM COMPONENT TEMPLATE (character-form.html): -->
 
-<div class="character-card">
+<div class="character-card form">
   <div class="card-header">
     <h3 class="name">{{ id() ? 'Edit' : 'Add a' }} Character:</h3>
   </div>
@@ -135,7 +135,9 @@
 
         <select id="gender" formControlName="gender">
           @for (gender of genders; track gender[0]) {
-            <option [value]="gender[0]">{{ gender[1] }}</option>
+            <option [value]="gender[0]">
+              {{ gender[1] }}
+            </option>
           }
         </select>
 
@@ -236,11 +238,11 @@
       <!-- FORM SUBMISSION: -->
       <div class="card-footer">
         <button
-          class="add-btn"
+          class="save-btn"
           type="submit"
           [disabled]="characterForm.invalid || characterForm.pristine"
         >
-          {{ id() ? 'Save Changes' : 'Oh, yeah, add it!' }}
+          {{ id() ? 'Confirm Changes' : 'Oh, yeah. Add IT!' }}
         </button>
         <button class="reset-btn" type="reset" [disabled]="characterForm.pristine">Reset</button>
       </div>

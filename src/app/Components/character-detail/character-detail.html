@@ -1,27 +1,28 @@
 <!-- CHARACTER DETAIL COMPONENT TEMPLATE (character-detail.component.html): -->
 
-<div class="character-card" appHoverHighlight="#c1121f">
+<div class="character-card details" appHoverHighlight="#c1121f">
   @if (isLoading()) {
     <div class="loading">
-      <h3>Loading character...</h3>
+      <h2 class="loading-indicator">Loading Character...</h2>
     </div>
   } @else if (error()) {
-    <div class="error">
-      <h3>Unable to load character.</h3>
-      <p>{{ error() }}</p>
+    <div class="empty-list">
+      <h2>Unable to load character.</h2>
 
-      <button class="back-btn" routerLink="/characters">Back</button>
+      <div class="content">
+        <p>{{ error() }}</p>
+      </div>
     </div>
   } @else if (character(); as c) {
     <div class="card-header">
-      <h3 class="name">
+      <h2 class="name">
         {{
           c.alias
             ? (c.firstName | titlecase) + ' "' + (c.alias | titlecase) + '"'
             : (c.firstName | titlecase)
         }}
         {{ c.lastName | titlecase }}
-      </h3>
+      </h2>
 
       <img
         class="game-image"
@@ -85,21 +86,10 @@
         </p>
       </div>
 
-      <p
-        class="character-description"
-        [class]="c.description.length <= 117 ? 'short-desc' : 'long-desc'"
-      >
+      <p class="character-desc" [class]="c.description.length <= 117 ? 'short-desc' : 'long-desc'">
         <strong>Description:</strong>
         {{ c.description ? (c.description | truncate: 180) : 'N/A' }}
       </p>
-    </div>
-
-    <div class="card-footer">
-      <button class="back-btn" routerLink="/characters">Back</button>
-      <button class="edit-btn" [routerLink]="['/characters', c.id, 'edit']">Edit</button>
-      <button class="toggle-btn" type="button" (click)="toggleSaved()">
-        {{ isSaved() ? 'Unsave' : 'Save' }}
-      </button>
     </div>
   } @else {
     <div class="empty-list">
@@ -107,8 +97,17 @@
 
       <div class="content">
         <p>No character exists with ID {{ id() }}.</p>
-        <button class="back-btn" routerLink="/characters">Back</button>
       </div>
     </div>
   }
+
+  <div class="card-footer">
+    <button class="back-btn" routerLink="/characters">Back</button>
+    @if (!isLoading() && !error() && character(); as c) {
+      <button class="edit-btn" [routerLink]="['/characters', c.id, 'edit']">Edit</button>
+      <button class="toggle-btn" type="button" (click)="toggleSaved()">
+        {{ isSaved() ? 'Unsave' : 'Save' }}
+      </button>
+    }
+  </div>
 </div>

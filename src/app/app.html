@@ -15,18 +15,22 @@
 
     <nav class="navbar">
       <!-- EDITING STATUS: -->
-      <p>
-        Editing:
-        <strong>
-          {{ editGuardService.guardEnabled() ? 'Locked' : 'Unlocked' }}
-        </strong>
-      </p>
+      @if (error()) {
+        <p>Cannot see saved characters or toggle editing at this time.</p>
+      } @else {
+        <p>
+          <strong>Editing:</strong>
+          <span [class]="editGuardService.guardEnabled() ? 'locked' : 'unlocked'">
+            {{ editGuardService.guardEnabled() ? 'Locked' : 'Unlocked' }}
+          </span>
+        </p>
 
-      <button class="toggle-btn" (click)="editGuardService.toggleGuard()">
-        {{ editGuardService.guardEnabled() ? 'Unlock' : 'Lock' }} Editing
-      </button>
+        <button class="toggle-btn" (click)="editGuardService.toggleGuard()">
+          {{ editGuardService.guardEnabled() ? 'Unlock' : 'Lock' }} Editing
+        </button>
 
-      <a routerLink="/saved">Saved Characters</a>
+        <p><a routerLink="/saved">Saved Characters</a></p>
+      }
 
       <!-- GLOBAL LOADING INDICATOR: -->
       @if (loadingService.isLoading()) {

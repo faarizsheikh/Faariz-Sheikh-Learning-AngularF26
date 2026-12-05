@@ -32,10 +32,7 @@ export class CharacterDetail implements OnInit, OnDestroy {
   private openedAt = 0;
   private openedCharName = '';
 
-  // constructor() {
-  //   console.log(this.id());
-  // }
-
+  isFirst = input(false);
   isLoading = this.characterService.isLoading;
   error = this.characterService.error;
 
@@ -75,17 +72,6 @@ export class CharacterDetail implements OnInit, OnDestroy {
     // Log the closing message:
     console.log(`[lifecycle] closed: ${this.openedCharName} after ${secondsSpent} seconds`);
   }
-
-  /*
-  // Change the character status:
-  protected toggleStat(): void {
-    const character = this.character();
-    if (!character) return;
-
-    const newStatus = character.status === undefined ? true : character.status ? false : undefined;
-    this.characterService.toggleStat(character.id, newStatus);
-  }
-*/
 
   // Toggle the saved state of the current character:
   protected toggleSaved(): void {
