@@ -2,9 +2,30 @@
 
 // CHARACTER LIST STYLING:
 .character-list {
+  h2 {
+    margin-bottom: initial;
+  }
+
+  sup {
+    vertical-align: top;
+  }
+
   p.data-source,
   .count-container p {
     margin-bottom: 0.5em;
+  }
+
+  .data-source {
+    font-size: 1.6em;
+
+    &.hidden {
+      visibility: hidden;
+    }
+  }
+
+  .local-changes-note,
+  .data-source {
+    margin-top: initial;
   }
 
   // Count Container Styling:
@@ -16,6 +37,7 @@
     .character-count,
     .alive-count {
       color: #ffffff;
+      white-space: nowrap;
     }
 
     .character-count {
@@ -41,13 +63,16 @@
 
       .sort-lbl {
         font-size: 1.8em;
-        color: #ffffff;
         margin-right: 1.5rem;
+      }
+
+      #sort-order,
+      .sort-lbl {
+        color: #ffffff;
       }
 
       #sort-order {
         background-color: #110f10;
-        color: #ffffff;
         border-radius: 5%;
         padding: 0.5em;
         font-size: 1.6em;
@@ -67,6 +92,14 @@
 
     &.last {
       color: #ffffff;
+    }
+
+    &.even {
+      background-color: #2b1818;
+    }
+
+    &.odd {
+      background-color: #191313;
     }
   }
 }

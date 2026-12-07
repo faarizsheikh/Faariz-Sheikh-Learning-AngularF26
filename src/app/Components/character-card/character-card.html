@@ -4,7 +4,7 @@
   <div class="card-header">
     @if (isFirst() || isLast()) {
       <p [class]="'count-lbl ' + (isFirst() ? 'first-lbl' : 'last-lbl')">
-        {{ isFirst() ? 'First' : 'Last' }}
+        {{ isFirst() ? 'First' : (charCount() | compactNumber) }}
       </p>
     }
 

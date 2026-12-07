@@ -1,7 +1,7 @@
 /* -- CHARACTER LIST COMPONENT CLASS (character-list.component.ts): -- */
 
-import { DecimalPipe, PercentPipe } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { PercentPipe } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CharacterCard } from '../character-card/character-card';
 import { removeEvent } from '../../Shared/Models/remove-event-data';
 import { CharacterService } from '../../Shared/Services/character-service';
@@ -10,9 +10,10 @@ import {
   SortOrder,
 } from '../../Shared/Services/character-preferences-service';
 import { RouterLink } from '@angular/router';
+import { compactNumberPipe } from '../../Shared/Pipes/compact-number-pipe';
 
 @Component({
-  imports: [CharacterCard, RouterLink, DecimalPipe, PercentPipe],
+  imports: [CharacterCard, RouterLink, PercentPipe, compactNumberPipe],
   selector: 'app-character-list',
   styleUrl: './character-list.scss',
   templateUrl: './character-list.html',
@@ -24,6 +25,12 @@ export class CharacterList {
   aliveCharPercentage = this.charactersService.aliveCharPercentage;
   characters = this.charactersService.charactersList;
   dataSource = this.charactersService.apiBaseUrl;
+
+  showSource = signal(false);
+
+  toggleSource() {
+    this.showSource.update((value) => !value);
+  }
 
   // Loading and error signals:
   isLoading = this.charactersService.isLoading;

@@ -19,8 +19,8 @@
 
     // Paragraphs and Blockquote Styling:
     blockquote {
-      background-color: #110f10;
-      color: #b94a3b;
+      background-color: var(--mat-sys-secondary-container);
+      color: #fff;
       margin-inline: -0.9em;
       margin-top: 0;
       width: calc(100% + 30px);
@@ -57,12 +57,11 @@
 
     // Description Paragraph Styling:
     p.character-desc {
-      &.short-desc {
-        text-align: center;
-      }
+      background-color: var(--mat-sys-secondary-container);
+      text-align: center;
 
       &.long-desc {
-        width: 571.9px;
+        max-width: 48.5ch;
       }
 
       strong {

@@ -1,15 +1,17 @@
 // CHARACTER CARD COMPONENT CLASS (character-card.component.ts):
 
 import { NgOptimizedImage, TitleCasePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ConfirmDeleteDirective } from '../../Shared/Directives/confirm-delete-directive';
 import { HoverHighlightDirective } from '../../Shared/Directives/hover-highlight-directive';
 import { Character } from '../../Shared/Models/character-data';
 import { removeEvent } from '../../Shared/Models/remove-event-data';
+import { CharacterService } from '../../Shared/Services/character-service';
+import { compactNumberPipe } from '../../Shared/Pipes/compact-number-pipe';
 
 @Component({
-  imports: [NgOptimizedImage, RouterLink, TitleCasePipe, ConfirmDeleteDirective],
+  imports: [NgOptimizedImage, RouterLink, TitleCasePipe, ConfirmDeleteDirective, compactNumberPipe],
   selector: 'app-character-card',
   styleUrl: './character-card.scss',
   templateUrl: './character-card.html',
@@ -21,8 +23,10 @@ import { removeEvent } from '../../Shared/Models/remove-event-data';
   ],
 })
 export class CharacterCard {
+  private charactersService = inject(CharacterService);
   character = input.required<Character>();
   removeEvent = output<removeEvent>();
+  charCount = this.charactersService.charCount;
 
   isFirst = input(false);
   isLast = input(false);

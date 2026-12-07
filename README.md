@@ -162,3 +162,10 @@ current routed component when navigating away from its route, allowing cleanup l
 I used localStorage to save the characters that the user selects and their preferred sorting order.
 Now, the characters chosen to be saved stay saved even after refreshing the page or reopening the browser.
 I only store the character ids and sorting preference because the character information can be loaded from the API again.
+
+## Angular Material
+
+The chosen HEX colour is **#141313**, a very dark, mostly black-red colour
+that aligns with the application's dark horror theme and creates a subtle, 
+unsettling atmosphere. It relates to the themes of fear and blood,
+referencing Pennywise's red balloons and Georgie Denbrough's tragic fate.

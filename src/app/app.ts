@@ -20,4 +20,5 @@ export class App {
   protected loadingService = inject(LoadingService);
   protected errorService = inject(ErrorService);
   error = this.charactersService.error;
+  currentYear: number = new Date().getFullYear();
 }

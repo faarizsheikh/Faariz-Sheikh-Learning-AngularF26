@@ -88,7 +88,7 @@
 
       <p class="character-desc" [class]="c.description.length <= 117 ? 'short-desc' : 'long-desc'">
         <strong>Description:</strong>
-        {{ c.description ? (c.description | truncate: 180) : 'N/A' }}
+        {{ c.description ? c.description : 'N/A' }}
       </p>
     </div>
   } @else {

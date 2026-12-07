@@ -332,6 +332,8 @@ export class CharacterService {
     return knownCount === 0 ? 0 : this.aliveCharCount() / knownCount;
   });
 
+  readonly charCount = computed(() => this.characters().length);
+
   // Retrieve a character:
   getCharacter(id: string): Character | undefined {
     return this.getById(id);

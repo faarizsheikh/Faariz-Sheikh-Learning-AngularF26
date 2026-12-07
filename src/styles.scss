@@ -11,7 +11,7 @@
 html {
   height: 100%;
   color-scheme: light dark;
-  background-color: #000000;
+  background-color: var(--mat-sys-surface);
   font-family: Roboto, sans-serif;
   font-size: 62.5%; /* 62.5% of 16px = 10px; 1rem = 10px; */
 
@@ -25,6 +25,16 @@ html {
       density: 0,
     )
   );
+
+  --color-nav-success: #0caa83; // (Dark Cyan)
+  --color-nav-success-hover: #8caa83; // (Dark Grayish Lime Green)
+
+  --color-info: #1e90ff; // (Vivid Blue)
+  --color-info-hover: #54a5f5; // (Soft Blue)
+
+  /* Neutral Colours */
+  --color-neutral: #777777; // (Dark Gray)
+  --color-disabled: #444444; // (Very Dark Gray)
 }
 
 body {
@@ -53,14 +63,14 @@ textarea:focus,
 textarea:focus-visible,
 select:focus,
 select:focus-visible {
-  border: 0.2rem solid #b8a45a;
+  border: 0.2rem solid var(--mat-sys-tertiary);
   outline-offset: 0.3rem;
   transition: 1s ease;
 }
 
 /* LOADING INDICATOR: */
 .loading-indicator {
-  color: #b8a45a;
+  color: var(--mat-sys-tertiary);
   font-weight: bold;
   margin: 0;
   text-align: center;
@@ -74,23 +84,23 @@ h3 {
 }
 
 h1 {
-  color: #c1121f;
+  color: var(--mat-sys-error);
   font-size: 3.2rem;
   text-align: center;
   transition: 0.7s ease;
 
   &:hover {
-    color: #b8a45a;
+    color: var(--mat-sys-tertiary);
   }
 }
 
 h2 {
-  color: #b8a45a;
+  color: var(--mat-sys-tertiary);
   font-size: 2.8rem;
 }
 
 h3 {
-  color: #ffffff;
+  color: var(--mat-sys-on-surface);
   font-size: 2.6rem;
 
   .name {
@@ -104,15 +114,26 @@ p,
 ul,
 a,
 blockquote {
-  color: #ffffff;
+  color: var(--mat-sys-on-surface);
   font-size: 1.8rem;
   width: 100%;
   line-height: 1.75;
 }
 
+sup,
+sub {
+  color: var(--color-info);
+  font-size: 0.5em;
+  font-weight: normal;
+
+  &:hover {
+    color: var(--color-info-hover);
+  }
+}
+
 // Paragraph Styling:
 p strong {
-  color: #b8a45a;
+  color: var(--mat-sys-tertiary);
   margin-right: 1.5rem;
 }
 
@@ -135,7 +156,7 @@ blockquote {
 // Disabled:
 input:disabled,
 button:disabled {
-  background-color: #444444 !important;
+  background-color: var(--mat-sys-surface-container-highest) !important;
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -143,7 +164,7 @@ button:disabled {
 // Inputs & Buttons:
 input[type='checkbox'],
 button {
-  color: #ffffff;
+  color: var(--mat-sys-on-surface);
   border: none;
   border-radius: 1rem;
   cursor: pointer;
@@ -173,20 +194,20 @@ button {
 
   &.add-btn,
   &.edit-btn {
-    background-color: #c8a45a;
+    background-color: var(--mat-sys-tertiary-container);
 
     &:hover {
-      background-color: #b8a45a;
+      background-color: var(--mat-sys-tertiary);
     }
   }
 
   // View & Back Button Styling:
   &.view-btn,
   &.back-btn {
-    background-color: #0caa83;
+    background-color: var(--color-nav-success);
 
     &:hover {
-      background-color: #8caa83;
+      background-color: var(--color-nav-success-hover);
     }
   }
 
@@ -194,26 +215,26 @@ button {
   &.toggle-btn,
   &.retry-btn,
   &.save-btn {
-    background-color: #1e90ff;
+    background-color: var(--color-info);
 
     &:hover {
-      background-color: #54a5f5;
+      background-color: var(--color-info-hover);
     }
   }
 
   // Delete & Reset Button Styling:
   &.delete-btn,
   &.reset-btn {
-    background-color: #8b0000;
+    background-color: var(--mat-sys-error-container);
 
     &:hover {
-      background-color: #c1121f;
+      background-color: var(--mat-sys-error);
     }
   }
 
   // Interaction States:
   &:focus-visible {
-    border: 0.2rem solid #b8a45a;
+    border: 0.2rem solid var(--mat-sys-tertiary);
     outline-offset: 0.3rem;
   }
 
@@ -238,46 +259,45 @@ img {
   &.protagonist,
   &.co-protagonist,
   &.supporting {
-    color: #000000;
+    color: var(--mat-sys-primary);
   }
 
   &.antagonist,
   &.catalyst,
   &.unknown {
-    color: #ffffff;
+    color: var(--mat-sys-on-surface);
   }
 
   &.protagonist {
-    background-color: #b8a45a;
+    background-color: var(--mat-sys-tertiary-container);
   }
 
   &.co-protagonist {
-    background-color: #8caa83;
+    background-color: var(--color-nav-success);
   }
 
   &.antagonist {
-    background-color: #c1121f;
+    background-color: var(--mat-sys-error-container);
   }
 
   &.catalyst {
-    background-color: #b94a3b;
+    background-color: var(--mat-sys-secondary-container);
   }
 
   &.supporting {
-    background-color: #777777;
+    background-color: var(--color-neutral);
   }
 
   &.unknown {
-    background-color: #444444;
+    background-color: var(--color-disabled);
   }
 }
 
 // CHARACTER CARD & EMPTY LIST STYLING:
 .character-card,
 .empty-list {
-  background-color: #4a1018;
   max-width: 60rem;
-  border: 0.2rem solid #c1121f;
+  border: 0.2rem solid var(--mat-sys-error);
   border-radius: 0.5rem;
   transition: 1s ease;
 }
@@ -292,11 +312,12 @@ img {
 }
 
 .empty-list {
+  background-color: var(--mat-sys-secondary-container);
   text-align: center;
 
   h2,
   h3 {
-    color: #b8a45a;
+    color: var(--mat-sys-tertiary);
     text-align: center;
   }
 
@@ -306,7 +327,7 @@ img {
   }
 
   .footer {
-    background-color: #110f10;
+    background-color: var(--mat-sys-surface-container-lowest);
 
     button {
       margin-block: 1.5rem;
@@ -316,7 +337,7 @@ img {
 
 // CARD FOOTER STYLING:
 .card-footer {
-  background-color: #110f10;
+  background-color: var(--mat-sys-surface-container-lowest);
   padding-block: 0.5rem;
   display: flex;
   column-gap: 1.5rem;
