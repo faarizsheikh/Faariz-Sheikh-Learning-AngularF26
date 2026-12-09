@@ -19,9 +19,22 @@ import {
 import { CharacterService } from '../../Shared/Services/character-service';
 import { Router } from '@angular/router';
 import { Character } from '../../Shared/Models/character-data';
+import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatHint,
+    MatError,
+    MatSelect,
+    MatOption,
+    MatButton,
+  ],
   selector: 'app-character-form',
   styleUrl: './character-form.scss',
   templateUrl: './character-form.html',
@@ -283,24 +296,6 @@ export class CharacterForm implements OnInit {
     console.log(
       `Character ${newCharacter.firstName} ${newCharacter.alias} ${newCharacter.lastName} has been added.`,
     );
-  }
-
-  // Error Message:
-  protected errMsg(controlName: string, fieldName: string, minL?: number, maxL?: number): string {
-    const control = this.characterForm.get(controlName);
-
-    // ! reverses boolean val:
-    return !control?.touched
-      ? ''
-      : control.hasError('required')
-        ? `${fieldName} is required.`
-        : control.hasError('minlength') || control.hasError('maxlength')
-          ? `${fieldName} must be between ${minL} and ${maxL} characters.`
-          : control.hasError('min') || control.hasError('max')
-            ? `${fieldName} must be between ${minL} and ${maxL}.`
-            : control.hasError('whitespace')
-              ? `${fieldName} cannot contain only whitespaces.`
-              : '';
   }
 
   // CUSTOM VALIDATORS:

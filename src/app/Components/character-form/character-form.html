@@ -2,106 +2,130 @@
 
 <div class="character-card form">
   <div class="card-header">
-    <h3 class="name">{{ id() ? 'Edit' : 'Add a' }} Character:</h3>
+    <h3 class="name">{{ id() ? 'Edit' : 'Add' }} Character:</h3>
   </div>
 
   <div class="card-body">
     <form [formGroup]="characterForm" (ngSubmit)="onSubmit()">
-      @if (
-        characterForm.hasError('duplicateName') &&
-        (characterForm.controls.firstName.touched || characterForm.controls.lastName.touched)
-      ) {
-        <div class="error identical">
-          <p class="error">First name and last name cannot be identical.</p>
-        </div>
-      }
+      <!-- FORM-LEVEL VALIDATION: -->
+      <div class="error">
+        @if (characterForm.hasError('duplicateName')) {
+          <p class="identical" role="alert">First name and last name cannot be identical.</p>
+          <!--        <p class="error identical" role="alert">First name and last name cannot be identical.</p>-->
+        }
 
-      @if (
-        characterForm.hasError('duplicateChar') &&
-        (characterForm.controls.firstName.touched || characterForm.controls.lastName.touched)
-      ) {
-        <div class="error duplicate-character">
-          <p class="error">A character with this first and last name already exists.</p>
-        </div>
-      }
+        @if (characterForm.hasError('duplicateChar')) {
+          <p class="duplicate-character" role="alert">
+            A character with this first and last name already exists.
+          </p>
+        }
+      </div>
 
       <!-- FIRST NAME FIELD: -->
-      <div class="form-group">
-        <label for="first-name">First Name:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>First Name:</mat-label>
 
         <input
           #firstField
+          matInput
           id="first-name"
           type="text"
           formControlName="firstName"
           placeholder="Enter character's first name."
         />
 
-        <div class="error fname">
-          <p class="error">
-            {{ errMsg('firstName', "Character's first name", nameMinL, nameMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Enter the character's first name.</mat-hint>
+
+        @if (characterForm.controls.firstName.hasError('required')) {
+          <mat-error>Character's first name is required.</mat-error>
+        } @else if (characterForm.controls.firstName.hasError('minlength')) {
+          <mat-error>First name must contain at least {{ nameMinL }} characters.</mat-error>
+        } @else if (characterForm.controls.firstName.hasError('maxlength')) {
+          <mat-error>First name cannot exceed {{ nameMaxL }} characters.</mat-error>
+        } @else if (characterForm.controls.firstName.hasError('whitespace')) {
+          <mat-error>First name cannot contain only whitespaces.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- ALIAS FIELD: -->
-      <div class="form-group">
-        <label for="alias">Alias:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Alias:</mat-label>
 
         <input
+          matInput
           id="alias"
           type="text"
           formControlName="alias"
           placeholder="Enter character's alias."
         />
 
-        <div class="error nk-name">
-          <p class="error">
-            {{ errMsg('alias', "Character's alias", nameMinL, nameMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint
+          >Enter an alias / a nickname that might be associated with the character.</mat-hint
+        >
+
+        @if (characterForm.controls.alias.hasError('minlength')) {
+          <mat-error>Alias must contain at least {{ nameMinL }} characters.</mat-error>
+        } @else if (characterForm.controls.alias.hasError('maxlength')) {
+          <mat-error>Alias cannot exceed {{ nameMaxL }} characters.</mat-error>
+        } @else if (characterForm.controls.alias.hasError('whitespace')) {
+          <mat-error>Alias cannot contain only whitespaces.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- LAST NAME FIELD: -->
-      <div class="form-group">
-        <label for="last-name">Last Name:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Last Name:</mat-label>
 
         <input
+          matInput
           id="last-name"
           type="text"
           formControlName="lastName"
           placeholder="Enter character's last name."
         />
 
-        <div class="error lname">
-          <p class="error">
-            {{ errMsg('lastName', "Character's last name", nameMinL, nameMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Enter the character's last name.</mat-hint>
+
+        @if (characterForm.controls.lastName.hasError('required')) {
+          <mat-error>Character's last name is required.</mat-error>
+        } @else if (characterForm.controls.lastName.hasError('minlength')) {
+          <mat-error>Last name must contain at least {{ nameMinL }} characters.</mat-error>
+        } @else if (characterForm.controls.lastName.hasError('maxlength')) {
+          <mat-error>Last name cannot exceed {{ nameMaxL }} characters.</mat-error>
+        } @else if (characterForm.controls.lastName.hasError('whitespace')) {
+          <mat-error>Last name cannot contain only whitespaces.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- QUOTE FIELD: -->
-      <div class="form-group">
-        <label for="quote">Quote:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Quote:</mat-label>
 
         <textarea
+          matInput
           id="quote"
           formControlName="quote"
           placeholder="Enter a quote from this character."
+          maxlength="350"
         ></textarea>
 
-        <div class="error qt">
-          <p class="error">
-            {{ errMsg('quote', "Character's quote", quoteMinL, quoteMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Enter a quote from this character.</mat-hint>
+
+        @if (characterForm.controls.quote.hasError('minlength')) {
+          <mat-error>Quote must contain at least {{ quoteMinL }} characters.</mat-error>
+        } @else if (characterForm.controls.quote.hasError('maxlength')) {
+          <mat-error>Quote cannot exceed {{ quoteMaxL }} characters.</mat-error>
+        } @else if (characterForm.controls.quote.hasError('whitespace')) {
+          <mat-error>Quote cannot contain only whitespaces.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- AGE FIELD: -->
-      <div class="form-group">
-        <label for="age">Age:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Age:</mat-label>
 
         <input
+          matInput
           id="age"
           type="number"
           formControlName="age"
@@ -112,6 +136,21 @@
           (input)="onAgeInput()"
         />
 
+        <mat-hint
+          >Enter an age between {{ ageMinL }} and {{ ageMaxL }}, or select Age Unknown.</mat-hint
+        >
+
+        @if (characterForm.controls.age.hasError('required')) {
+          <mat-error>Character's age is required.</mat-error>
+        } @else if (characterForm.controls.age.hasError('min')) {
+          <mat-error>Age must be at least {{ ageMinL }}.</mat-error>
+        } @else if (characterForm.controls.age.hasError('max')) {
+          <mat-error>Age cannot exceed {{ ageMaxL }}.</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- AGE UNKNOWN CHECKBOX: -->
+      <div class="form-group">
         <label for="ageUnknown">
           <input
             id="ageUnknown"
@@ -121,130 +160,144 @@
           />
           Age Unknown
         </label>
-
-        <div class="error yrs">
-          <p class="error">
-            {{ errMsg('age', "Character's age", ageMinL, ageMaxL) }}
-          </p>
-        </div>
       </div>
 
       <!-- GENDER FIELD: -->
-      <div class="form-group">
-        <label for="gender">Gender:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Gender:</mat-label>
 
-        <select id="gender" formControlName="gender">
+        <mat-select id="gender" formControlName="gender">
           @for (gender of genders; track gender[0]) {
-            <option [value]="gender[0]">
+            <mat-option [value]="gender[0]">
               {{ gender[1] }}
-            </option>
+            </mat-option>
           }
-        </select>
+        </mat-select>
 
-        <div class="error gen">
-          <p class="error">
-            {{ errMsg('gender', "Character's gender") }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Select the character's gender.</mat-hint>
+
+        @if (characterForm.controls.gender.hasError('required')) {
+          <mat-error>Character's gender is required.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- PLAYED BY FIELD: -->
-      <div class="form-group">
-        <label for="played_by">Played By:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Played By:</mat-label>
 
         <input
+          matInput
           id="played_by"
           type="text"
           formControlName="played_by"
           placeholder="Enter the actor's / actress's name who played this character."
         />
 
-        <div class="error played_by">
-          <p class="error">
-            {{ errMsg('played_by', 'Actor / Actress Name', actorMinL, actorMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Enter the first and last name of their actor / actress.</mat-hint>
+
+        @if (characterForm.controls.played_by.hasError('required')) {
+          <mat-error>Character's actor / actress name is required.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- CHARACTER TYPE FIELD: -->
-      <div class="form-group">
-        <label for="character_type">Character Type:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Character Type:</mat-label>
 
-        <select id="character_type" formControlName="character_type">
+        <mat-select id="character_type" formControlName="character_type">
           @for (type of charTypes; track type[0]) {
-            <option [value]="type[0]">{{ type[1] }}</option>
+            <mat-option [value]="type[0]">{{ type[1] }}</mat-option>
           }
-        </select>
+        </mat-select>
 
-        <div class="error ctp">
-          <p class="error">
-            {{ errMsg('character_type', 'Character Type') }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Select what type of character they are.</mat-hint>
+
+        @if (characterForm.controls.character_type.hasError('required')) {
+          <mat-error>Character type is required.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- DESCRIPTION FIELD: -->
-      <div class="form-group">
-        <label for="description">Description:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Description:</mat-label>
 
         <textarea
+          matInput
           id="description"
           formControlName="description"
           placeholder="Enter character's description."
+          maxlength="350"
         ></textarea>
 
-        <div class="error dsc">
-          <p class="error">
-            {{ errMsg('description', "Character's description", descMinL, descMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Describe this character.</mat-hint>
+
+        @if (characterForm.controls.description.hasError('minlength')) {
+          <mat-error>Description must contain at least {{ descMinL }} characters.</mat-error>
+        } @else if (characterForm.controls.description.hasError('maxlength')) {
+          <mat-error>Description cannot exceed {{ descMaxL }} characters.</mat-error>
+        } @else if (characterForm.controls.description.hasError('whitespace')) {
+          <mat-error>Description cannot contain only whitespaces.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- IMAGE LINK FIELD: -->
-      <div class="form-group">
-        <label for="imageLink">Image Link:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Image Link:</mat-label>
 
         <input
+          matInput
           id="imageLink"
           type="text"
           formControlName="imageLink"
           placeholder="Enter a path to the character's image."
         />
 
-        <div class="error img">
-          <p class="error">
-            {{ errMsg('imageLink', "Path to character's image", imgMinL, imgMaxL) }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Enter a link to this character's picture.</mat-hint>
+
+        @if (characterForm.controls.imageLink.hasError('minlength')) {
+          <mat-error>Image link must contain at least {{ imgMinL }} characters.</mat-error>
+        } @else if (characterForm.controls.imageLink.hasError('maxlength')) {
+          <mat-error>Image link cannot exceed {{ imgMaxL }} characters.</mat-error>
+        } @else if (characterForm.controls.imageLink.hasError('whitespace')) {
+          <mat-error>Image link cannot contain only whitespaces.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- STATUS FIELD: -->
-      <div class="form-group">
-        <label for="status">Status:</label>
+      <mat-form-field appearance="fill" subscriptSizing="dynamic">
+        <mat-label>Status:</mat-label>
 
-        <select id="status" formControlName="status">
+        <mat-select id="status" formControlName="status">
           @for (stat of stats; track $index) {
-            <option [ngValue]="stat[0]">{{ stat[1] }}</option>
+            <mat-option [value]="stat[0]">{{ stat[1] }}</mat-option>
           }
-        </select>
+        </mat-select>
 
-        <div class="error status">
-          <p class="error">
-            {{ errMsg('status', "Character's status") }}
-          </p>
-        </div>
-      </div>
+        <mat-hint>Select the character's status.</mat-hint>
+
+        @if (characterForm.controls.status.hasError('required')) {
+          <mat-error>Character's status is required.</mat-error>
+        }
+      </mat-form-field>
 
       <!-- FORM SUBMISSION: -->
       <div class="card-footer">
         <button
+          matButton="filled"
           class="save-btn"
           type="submit"
           [disabled]="characterForm.invalid || characterForm.pristine"
         >
-          {{ id() ? 'Confirm Changes' : 'Oh, yeah. Add IT!' }}
+          {{ id() ? 'Float with Changes' : 'Oh, yeah. Add IT!' }}
         </button>
-        <button class="reset-btn" type="reset" [disabled]="characterForm.pristine">Reset</button>
+        <button
+          matButton="outlined"
+          class="reset-btn"
+          type="reset"
+          [disabled]="characterForm.pristine"
+        >
+          Reset
+        </button>
       </div>
     </form>
   </div>

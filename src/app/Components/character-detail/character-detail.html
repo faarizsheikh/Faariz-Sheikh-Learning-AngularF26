@@ -86,10 +86,7 @@
         </p>
       </div>
 
-      <p class="character-desc" [class]="c.description.length <= 117 ? 'short-desc' : 'long-desc'">
-        <strong>Description:</strong>
-        {{ c.description ? c.description : 'N/A' }}
-      </p>
+      <blockquote class="character-desc">{{ c.description ? c.description : 'N/A' }}</blockquote>
     </div>
   } @else {
     <div class="empty-list">

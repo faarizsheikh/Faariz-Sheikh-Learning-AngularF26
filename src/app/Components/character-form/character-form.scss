@@ -10,54 +10,58 @@
     padding: 1em;
 
     form {
-      display: flex;
-      flex-direction: column;
-
-      .error {
-        color: #fff;
-        font-size: 1.2em;
-        margin: 0;
+      .mat-mdc-form-field-hint,
+      .mat-mdc-form-field-error {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        padding: 5px 0 15px 0;
       }
 
-      .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5em;
+      .error,
+      mat-error,
+      mat-hint {
+        display: block;
+        font-size: 1.8em;
+        text-shadow: 0 0 8px #000;
+        line-height: 1;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
 
-        label {
+      mat-hint {
+        color: #fff;
+
+        &::before {
+          content: '💡 ';
+          font-size: 1.8em;
+        }
+      }
+
+      mat-form-field {
+        display: block;
+
+        mat-label {
           color: #b8a45a;
           font-size: 1.8em;
           font-weight: bold;
-          margin-top: 10px;
         }
 
         input,
         textarea,
-        select {
-          background-color: #110f10;
-          color: #ffffff;
-          border: 0.2em solid #4a1018;
-          border-radius: 0.5em;
-          padding: 1em;
+        mat-select {
           font-size: 1.6em;
           font-family: inherit;
           width: 100%;
           box-sizing: border-box;
-
-          &:focus,
-          &:focus-visible {
-            border: 0.2rem solid #b8a45a;
-            outline-offset: 0.3rem;
-            transition: 1s ease;
-          }
         }
 
         textarea {
-          min-height: 10em;
           resize: vertical;
+          max-height: 150px;
         }
 
-        select {
+        mat-select {
           text-align: center;
 
           &:has(option:first-child:checked) {
@@ -70,7 +74,6 @@
         input[type='checkbox'] {
           width: 2em;
           height: 2em;
-          accent-color: #c1121f;
         }
       }
 
