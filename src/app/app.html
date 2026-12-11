@@ -6,7 +6,14 @@
     <div class="global-error-banner" role="alert">
       <p>{{ message }}</p>
 
-      <button class="dismiss-btn" (click)="errorService.clearError()">Dismiss</button>
+      <button
+        aria-label="Dismiss this error message."
+        matButton
+        class="dismiss-btn"
+        (click)="errorService.clearError()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
     </div>
   }
 
@@ -25,8 +32,13 @@
           </span>
         </p>
 
-        <button class="toggle-btn" (click)="editGuardService.toggleGuard()">
-          {{ editGuardService.guardEnabled() ? 'Unlock' : 'Lock' }} Editing
+        <button
+          aria-label="Toggle between locking and locking the ability to edit information."
+          matButton
+          class="toggle-btn"
+          (click)="editGuardService.toggleGuard()"
+        >
+          <mat-icon>{{ editGuardService.guardEnabled() ? 'lock_open' : 'lock' }}</mat-icon>
         </button>
 
         <p>
@@ -36,7 +48,7 @@
 
       <!-- GLOBAL LOADING INDICATOR: -->
       @if (loadingService.isLoading()) {
-        <p class="loading-indicator" role="status">Loading...</p>
+        <p class="loading-indicator" role="status"><mat-spinner></mat-spinner></p>
       }
     </nav>
   </header>

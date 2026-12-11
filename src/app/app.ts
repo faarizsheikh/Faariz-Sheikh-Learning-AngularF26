@@ -6,9 +6,12 @@ import { EditGuardService } from './Shared/Services/edit-guard-service';
 import { ErrorService } from './Shared/Services/error-service';
 import { LoadingService } from './Shared/Services/loading-service';
 import { CharacterService } from './Shared/Services/character-service';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, MatProgressSpinner, MatButton, MatIcon],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

@@ -1,11 +1,11 @@
 <!-- CHARACTER FORM COMPONENT TEMPLATE (character-form.html): -->
 
-<div class="character-card form">
-  <div class="card-header">
+<mat-card class="character-card form">
+  <mat-card-header class="card-header">
     <h3 class="name">{{ id() ? 'Edit' : 'Add' }} Character:</h3>
-  </div>
+  </mat-card-header>
 
-  <div class="card-body">
+  <mat-card-content class="card-body">
     <form [formGroup]="characterForm" (ngSubmit)="onSubmit()">
       <!-- FORM-LEVEL VALIDATION: -->
       <div class="error">
@@ -281,24 +281,26 @@
       </mat-form-field>
 
       <!-- FORM SUBMISSION: -->
-      <div class="card-footer">
+      <mat-card-footer class="card-footer">
         <button
+          aria-label="Submit the form."
           matButton="filled"
-          class="save-btn"
+          class="submit-btn"
           type="submit"
           [disabled]="characterForm.invalid || characterForm.pristine"
         >
-          {{ id() ? 'Float with Changes' : 'Oh, yeah. Add IT!' }}
+          <mat-icon>{{ id() ? 'save' : 'check' }}</mat-icon>
         </button>
         <button
+          aria-label="Reset the form."
           matButton="outlined"
           class="reset-btn"
           type="reset"
           [disabled]="characterForm.pristine"
         >
-          Reset
+          <mat-icon>undo</mat-icon>
         </button>
-      </div>
+      </mat-card-footer>
     </form>
-  </div>
-</div>
+  </mat-card-content>
+</mat-card>

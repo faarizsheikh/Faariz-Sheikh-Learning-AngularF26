@@ -19,7 +19,7 @@
   }
 
   @if (isLoading()) {
-    <h3 class="loading-indicator">Loading Characters...</h3>
+    <h3 class="loading-indicator"><mat-spinner></mat-spinner></h3>
   } @else if (error()) {
     <div class="empty-list">
       <h3>Unable to load characters.</h3>
@@ -27,7 +27,16 @@
       <div class="content">
         <p class="error">{{ error() }}</p>
       </div>
-      <div class="footer"><button class="retry-btn" (click)="retryLoad()">Try Again</button></div>
+      <div class="footer">
+        <button
+          aria-label="Retry loading information."
+          matButton
+          class="retry-btn"
+          (click)="retryLoad()"
+        >
+          <mat-icon>redo</mat-icon>
+        </button>
+      </div>
     </div>
   } @else {
     @if (characters().length > 1) {
@@ -46,7 +55,14 @@
     <div class="separator"></div>
 
     <div class="controls">
-      <button class="add-btn" routerLink="/characters/add">Add</button>
+      <button
+        aria-label="Add a new character."
+        matButton
+        class="add-btn"
+        routerLink="/characters/add"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
 
       <div class="sort-container">
         <label for="sort-order" class="sort-lbl">Sort:</label>

@@ -1,20 +1,21 @@
 <!-- SAVED LIST COMPONENT TEMPLATE (saved-list.component.html): -->
 
-<div class="character-card saved">
-  <div class="card-header">
+<mat-card class="character-card saved">
+  <mat-card-header class="card-header">
     <h3 class="name">Saved Characters</h3>
-  </div>
+  </mat-card-header>
 
-  <div class="card-body">
+  <mat-card-content class="card-body">
     @if (isLoading()) {
       <p>Loading saved characters...</p>
     } @else if (savedCharacters().length > 0) {
       <ul class="saved-list">
         @for (character of savedCharacters(); track character.id) {
           <li>
-            <a [routerLink]="['/characters', character.id, 'view']"> {{ character.id }}:</a>
-            {{ character.firstName | titlecase }}
-            {{ character.lastName | titlecase }}
+            <a [routerLink]="['/characters', character.id, 'view']">
+              {{ character.firstName | titlecase }} {{ character.lastName | titlecase }} </a
+            >:
+            {{ character.id }}
           </li>
         }
       </ul>
@@ -27,9 +28,11 @@
         </div>
       </div>
     }
-  </div>
+  </mat-card-content>
 
-  <div class="card-footer">
-    <button class="back-btn" routerLink="/characters">Back</button>
-  </div>
-</div>
+  <mat-card-footer class="card-footer">
+    <button aria-label="Return to the main page." class="back-btn" routerLink="/characters">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+  </mat-card-footer>
+</mat-card>

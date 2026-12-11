@@ -1,7 +1,7 @@
 <!-- CHARACTER CARD COMPONENT TEMPLATE (character-card.component.html): -->
 
-<div class="character-card list-card">
-  <div class="card-header">
+<mat-card class="character-card list-card" appearance="outlined">
+  <mat-card-header>
     @if (isFirst() || isLast()) {
       <p [class]="'count-lbl ' + (isFirst() ? 'first-lbl' : 'last-lbl')">
         {{ isFirst() ? 'First' : (charCount() | compactNumber) }}
@@ -41,10 +41,11 @@
         }
       }
     </p>
-  </div>
+  </mat-card-header>
 
-  <div class="card-body">
+  <mat-card-content>
     <img
+      mat-card-image
       class="game-image"
       width="480"
       height="485"
@@ -54,18 +55,36 @@
       [title]="'character().firstName ' + 'character().lastName'"
     />
     <p><strong>Played by:</strong>{{ character().played_by | titlecase }}</p>
-  </div>
+  </mat-card-content>
 
-  <div class="card-footer">
-    <button
-      class="delete-btn"
-      type="button"
-      [appConfirm]="confirmDelMsg"
-      (confirmed)="removeCharacter()"
-    >
-      Remove
-    </button>
-    <button class="view-btn" [routerLink]="['/characters', character().id, 'view']">View</button>
-    <button class="edit-btn" [routerLink]="['/characters', character().id, 'edit']">Edit</button>
-  </div>
-</div>
+  <mat-card-footer class="card-footer">
+    <mat-card-actions>
+      <button
+        aria-label="Delete this character from list."
+        matButton
+        class="delete-btn"
+        type="button"
+        [appConfirm]="confirmDelMsg"
+        (confirmed)="removeCharacter()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+      <button
+        aria-label="View this character's details."
+        matButton
+        class="view-btn"
+        [routerLink]="['/characters', character().id, 'view']"
+      >
+        <mat-icon>remove_red_eye</mat-icon>
+      </button>
+      <button
+        aria-label="Edit this character's details."
+        matButton
+        class="edit-btn"
+        [routerLink]="['/characters', character().id, 'edit']"
+      >
+        <mat-icon>edit</mat-icon>
+      </button>
+    </mat-card-actions>
+  </mat-card-footer>
+</mat-card>

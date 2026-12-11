@@ -1,10 +1,11 @@
 /* -- CHARACTER DETAIL COMPONENT STYLING (character-detail.component.scss): -- */
 
 // CHARACTER DETAIL STYLING:
-.character-card {
+mat-card {
+  background-color: #2b1818;
+
   // DETAIL CARD HEADER STYLING:
   .card-header {
-    width: 100%;
     display: block;
 
     h2 {
@@ -21,10 +22,24 @@
     blockquote {
       background-color: var(--mat-sys-secondary-container);
       color: #fff;
-      margin-inline: -0.9em;
+      margin-inline: 2.3em;
+      position: relative;
+      left: -53px;
       margin-top: 0;
       width: calc(100% + 30px);
       box-sizing: border-box;
+
+      &.quote::before {
+        content: '“';
+      }
+
+      &.quote::after {
+        content: '”';
+      }
+
+      &.character-desc {
+        margin-top: 18px;
+      }
     }
 
     // Badge Styling:
@@ -53,6 +68,10 @@
           color: #54a5f5;
         }
       }
+    }
+
+    :last-child:not(:is(.character-desc)) {
+      margin-bottom: 25px;
     }
 
     // Description Paragraph Styling:

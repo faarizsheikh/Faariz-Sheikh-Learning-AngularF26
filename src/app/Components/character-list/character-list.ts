@@ -11,9 +11,20 @@ import {
 } from '../../Shared/Services/character-preferences-service';
 import { RouterLink } from '@angular/router';
 import { compactNumberPipe } from '../../Shared/Pipes/compact-number-pipe';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  imports: [CharacterCard, RouterLink, PercentPipe, compactNumberPipe],
+  imports: [
+    CharacterCard,
+    RouterLink,
+    PercentPipe,
+    compactNumberPipe,
+    MatProgressSpinner,
+    MatButton,
+    MatIcon,
+  ],
   selector: 'app-character-list',
   styleUrl: './character-list.scss',
   templateUrl: './character-list.html',

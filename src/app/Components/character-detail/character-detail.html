@@ -1,9 +1,9 @@
 <!-- CHARACTER DETAIL COMPONENT TEMPLATE (character-detail.component.html): -->
 
-<div class="character-card details" appHoverHighlight="#c1121f">
+<mat-card class="character-card details" appHoverHighlight="#c1121f" appearance="outlined">
   @if (isLoading()) {
     <div class="loading">
-      <h2 class="loading-indicator">Loading Character...</h2>
+      <h2 class="loading-indicator"><mat-spinner></mat-spinner></h2>
     </div>
   } @else if (error()) {
     <div class="empty-list">
@@ -14,7 +14,7 @@
       </div>
     </div>
   } @else if (character(); as c) {
-    <div class="card-header">
+    <mat-card-header class="card-header">
       <h2 class="name">
         {{
           c.alias
@@ -25,6 +25,7 @@
       </h2>
 
       <img
+        mat-card-image
         class="game-image"
         width="480"
         height="485"
@@ -33,13 +34,11 @@
         [alt]="c.firstName + ' ' + c.lastName"
         [title]="c.firstName + ' ' + c.lastName"
       />
-    </div>
+    </mat-card-header>
 
-    <div class="card-body">
+    <mat-card-content class="card-body">
       @if (c.quote) {
-        <blockquote class="quote">
-          {{ c.quote | truncate: 180 }}
-        </blockquote>
+        <blockquote class="quote">{{ c.quote | truncate: 180 }}</blockquote>
       }
 
       <p class="age">
@@ -86,8 +85,12 @@
         </p>
       </div>
 
-      <blockquote class="character-desc">{{ c.description ? c.description : 'N/A' }}</blockquote>
-    </div>
+      @if (c.description) {
+        <blockquote class="character-desc">
+          {{ c.description }}
+        </blockquote>
+      }
+    </mat-card-content>
   } @else {
     <div class="empty-list">
       <h3>Character not found.</h3>
@@ -98,13 +101,35 @@
     </div>
   }
 
-  <div class="card-footer">
-    <button class="back-btn" routerLink="/characters">Back</button>
-    @if (!isLoading() && !error() && character(); as c) {
-      <button class="edit-btn" [routerLink]="['/characters', c.id, 'edit']">Edit</button>
-      <button class="toggle-btn" type="button" (click)="toggleSaved()">
-        {{ isSaved() ? 'Unsave' : 'Save' }}
+  <mat-card-footer class="card-footer">
+    <mat-card-actions>
+      <button
+        aria-label="Return to the main page."
+        matButton
+        class="back-btn"
+        routerLink="/characters"
+      >
+        <mat-icon>arrow_back</mat-icon>
       </button>
-    }
-  </div>
-</div>
+      @if (!isLoading() && !error() && character(); as c) {
+        <button
+          aria-label="Edit this character's details."
+          matButton
+          class="edit-btn"
+          [routerLink]="['/characters', c.id, 'edit']"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+          aria-label="Save this character to the saved character's list."
+          matButton
+          class="toggle-btn"
+          type="button"
+          (click)="toggleSaved()"
+        >
+          <mat-icon>{{ isSaved() ? 'undo' : 'save' }}</mat-icon>
+        </button>
+      }
+    </mat-card-actions>
+  </mat-card-footer>
+</mat-card>

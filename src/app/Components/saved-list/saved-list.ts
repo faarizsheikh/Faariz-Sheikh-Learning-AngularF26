@@ -6,9 +6,19 @@ import type { Character } from '../../Shared/Models/character-data';
 import { CharacterService } from '../../Shared/Services/character-service';
 import { SavedService } from '../../Shared/Services/saved-service';
 import { TitleCasePipe } from '@angular/common';
+import { MatCard, MatCardContent, MatCardFooter, MatCardHeader } from '@angular/material/card';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe],
+  imports: [
+    RouterLink,
+    TitleCasePipe,
+    MatCard,
+    MatCardHeader,
+    MatCardContent,
+    MatCardFooter,
+    MatIcon,
+  ],
   selector: 'app-saved-list',
   styleUrl: './saved-list.scss',
   templateUrl: './saved-list.html',

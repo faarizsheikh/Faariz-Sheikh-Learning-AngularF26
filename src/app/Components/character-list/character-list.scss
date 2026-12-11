@@ -84,22 +84,10 @@
   // CHILD COMPONENT STYLING:
   app-character-card {
     margin-bottom: 2.5em;
-
-    &.even,
-    &.odd {
-      display: block;
-    }
+    display: block;
 
     &.last {
       color: #ffffff;
-    }
-
-    &.even {
-      background-color: #2b1818;
-    }
-
-    &.odd {
-      background-color: #191313;
     }
   }
 }

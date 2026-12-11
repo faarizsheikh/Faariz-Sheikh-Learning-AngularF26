@@ -22,6 +22,8 @@ import { Character } from '../../Shared/Models/character-data';
 import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardContent, MatCardFooter, MatCardHeader } from '@angular/material/card';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   imports: [
@@ -34,6 +36,11 @@ import { MatButton } from '@angular/material/button';
     MatSelect,
     MatOption,
     MatButton,
+    MatCard,
+    MatCardHeader,
+    MatCardContent,
+    MatCardFooter,
+    MatIcon,
   ],
   selector: 'app-character-form',
   styleUrl: './character-form.scss',

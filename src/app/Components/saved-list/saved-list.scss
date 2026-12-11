@@ -1,13 +1,21 @@
 /* -- SAVED LIST COMPONENT STYLING (saved-list.component.scss): -- */
 
-.character-card {
+mat-card {
   h3 {
-    text-align: center;
+    margin-bottom: 0;
   }
 
   .card-body {
     li {
       font-weight: bold;
+
+      &:first-child {
+        margin-top: 50px;
+      }
+
+      &:last-child {
+        margin-bottom: 100px;
+      }
 
       &::marker {
         color: black;

@@ -8,6 +8,17 @@ import { CharacterStatusPipe } from '../../Shared/Pipes/character-status-pipe';
 import { TruncatePipe } from '../../Shared/Pipes/truncate-pipe';
 import { CharacterService } from '../../Shared/Services/character-service';
 import { SavedService } from '../../Shared/Services/saved-service';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardContent,
+  MatCardFooter,
+  MatCardHeader,
+  MatCardImage,
+} from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   imports: [
@@ -19,6 +30,15 @@ import { SavedService } from '../../Shared/Services/saved-service';
     TruncatePipe,
     UpperCasePipe,
     HoverHighlightDirective,
+    MatProgressSpinner,
+    MatCard,
+    MatCardHeader,
+    MatCardImage,
+    MatCardContent,
+    MatCardFooter,
+    MatButton,
+    MatCardActions,
+    MatIcon,
   ],
   selector: 'app-character-detail',
   styleUrl: './character-detail.scss',

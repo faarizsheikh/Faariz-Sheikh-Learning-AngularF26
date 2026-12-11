@@ -53,301 +53,307 @@ body {
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
-}
 
-/* LOADING INDICATOR: */
-.loading-indicator {
-  color: var(--mat-sys-tertiary);
-  font-weight: bold;
-  margin: 0;
-  text-align: center;
-}
-
-// HEADING STYLING:
-h1,
-h2,
-h3 {
-  line-height: 1.5;
-}
-
-h1 {
-  color: var(--mat-sys-error);
-  font-size: 3.2rem;
-  text-align: center;
-  transition: 0.7s ease;
-
-  &:hover {
+  /* LOADING INDICATOR: */
+  .loading-indicator {
     color: var(--mat-sys-tertiary);
-  }
-}
-
-h2 {
-  color: var(--mat-sys-tertiary);
-  font-size: 2.8rem;
-}
-
-h3 {
-  color: var(--mat-sys-on-surface);
-  font-size: 2.6rem;
-
-  .name {
+    font-weight: bold;
     margin: 0;
-    padding: 0.1rem;
-  }
-}
-
-// TEXT & LINK STYLING:
-p,
-ul,
-a,
-blockquote {
-  color: var(--mat-sys-on-surface);
-  font-size: 1.8rem;
-  width: 100%;
-  line-height: 1.75;
-}
-
-sup,
-sub {
-  color: var(--color-info);
-  font-size: 0.5em;
-  font-weight: normal;
-
-  &:hover {
-    color: var(--color-info-hover);
-  }
-}
-
-// Paragraph Styling:
-p strong {
-  color: var(--mat-sys-tertiary);
-  margin-right: 1.5rem;
-}
-
-// Blockquote Styling:
-p.character-desc,
-blockquote {
-  padding: 1rem;
-  position: relative;
-  left: 3px;
-  max-width: 520px;
-}
-
-blockquote {
-  font-style: italic;
-  text-align: center;
-
-  &::before {
-    content: '“';
+    text-align: center;
   }
 
-  &::after {
-    content: '”';
-  }
-}
-
-// BUTTONS & INPUT STYLING:
-// Disabled:
-input:disabled,
-button:disabled {
-  background-color: var(--mat-sys-surface-container-highest) !important;
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-// Inputs & Buttons:
-input[type='checkbox'],
-button {
-  color: var(--mat-sys-on-surface);
-  border: none;
-  border-radius: 1rem;
-  cursor: pointer;
-  margin-block: 1.5rem 3.5rem;
-}
-
-input[type='checkbox'] {
-  display: inline;
-  max-width: 25px;
-  max-height: 25px;
-}
-
-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  min-width: 7.5rem;
-  font-size: 1.6rem;
-  padding: 0.6em 1.2em;
-  transition: 1s ease;
-
-  // Add & Toggle Button Styling:
-  &.add-btn {
-    justify-self: left;
+  // HEADING STYLING:
+  h1,
+  h2,
+  h3 {
+    line-height: 1.5;
   }
 
-  &.add-btn,
-  &.edit-btn {
-    background-color: var(--mat-sys-tertiary-container);
+  h1 {
+    color: var(--mat-sys-error);
+    font-size: 3.2rem;
+    text-align: center;
+    transition: 0.7s ease;
 
     &:hover {
-      background-color: var(--mat-sys-tertiary);
+      color: var(--mat-sys-tertiary);
     }
   }
 
-  // View & Back Button Styling:
-  &.view-btn,
-  &.back-btn {
-    background-color: var(--color-nav-success);
+  h2 {
+    color: var(--mat-sys-tertiary);
+    font-size: 2.8rem;
+  }
 
-    &:hover {
-      background-color: var(--color-nav-success-hover);
+  h3 {
+    color: var(--mat-sys-on-surface);
+    font-size: 2.6rem;
+
+    .name {
+      margin: 0;
+      padding: 0.1rem;
     }
   }
 
-  // Toggle Button Styling:
-  &.toggle-btn,
-  &.retry-btn,
-  &.save-btn {
-    background-color: var(--color-info);
+  // TEXT & LINK STYLING:
+  p,
+  ul,
+  a,
+  blockquote {
+    color: var(--mat-sys-on-surface);
+    font-size: 1.8rem;
+    width: 100%;
+    line-height: 1.75;
+  }
+
+  sup,
+  sub {
+    color: var(--color-info);
+    font-size: 1rem;
+    font-weight: normal;
 
     &:hover {
-      background-color: var(--color-info-hover);
+      color: var(--color-info-hover);
     }
   }
 
-  // Delete & Reset Button Styling:
-  &.delete-btn,
-  &.reset-btn {
-    background-color: var(--mat-sys-error-container);
+  // Paragraph Styling:
+  p strong {
+    color: var(--mat-sys-tertiary);
+    margin-right: 1.5rem;
+  }
 
-    &:hover {
-      background-color: var(--mat-sys-error);
+  // Blockquote Styling:
+  p.character-desc,
+  blockquote {
+    padding: 1rem;
+    position: relative;
+    left: 3px;
+    bottom: 4px;
+    max-width: 520rem;
+  }
+
+  blockquote {
+    font-style: italic;
+    text-align: center;
+  }
+
+  // BUTTONS & INPUT STYLING:
+  // Disabled:
+  input:disabled,
+  button:disabled {
+    background-color: var(--mat-sys-surface-container-highest) !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  // Inputs & Buttons:
+  input[type='checkbox'],
+  button {
+    color: var(--mat-sys-on-surface);
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    margin-block: 1.5rem 3.5rem;
+  }
+
+  input[type='checkbox'] {
+    display: inline;
+    max-width: 25rem;
+    max-height: 25rem;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    min-width: 7.5rem;
+    padding: 0.6rem 1.2rem;
+    transition: 1s ease;
+
+    mat-icon {
+      font-size: 2.4rem !important;
+      min-width: 2.2rem !important;
+      height: 2.4rem !important;
+      position: relative;
+      left: 5px;
+      flex-shrink: 0;
+    }
+
+    // Add & Toggle Button Styling:
+    &.add-btn {
+      justify-self: left;
+    }
+
+    &.add-btn,
+    &.edit-btn {
+      background-color: var(--mat-sys-tertiary-container);
+
+      &:hover {
+        background-color: var(--mat-sys-tertiary);
+      }
+    }
+
+    // View & Back Button Styling:
+    &.view-btn,
+    &.back-btn {
+      background-color: var(--color-nav-success);
+
+      &:hover {
+        background-color: var(--color-nav-success-hover);
+      }
+    }
+
+    // Toggle Button Styling:
+    &.toggle-btn,
+    &.retry-btn,
+    &.save-btn {
+      background-color: var(--color-info);
+
+      &:hover {
+        background-color: var(--color-info-hover);
+      }
+    }
+
+    // Delete & Reset Button Styling:
+    &.delete-btn,
+    &.reset-btn {
+      background-color: var(--mat-sys-error-container);
+
+      &:hover {
+        background-color: var(--mat-sys-error);
+      }
+    }
+
+    // Interaction States:
+    &:focus,
+    &:focus-visible {
+      border: 0.2rem solid var(--mat-sys-tertiary);
+      outline-offset: 0.3rem;
+      transition: 1s ease;
+    }
+
+    &:active {
+      filter: brightness(0.85);
     }
   }
 
-  // Interaction States:
-  &:focus,
-  &:focus-visible {
-    border: 0.2rem solid var(--mat-sys-tertiary);
-    outline-offset: 0.3rem;
+  .mat-tooltip {
+    .mdc-tooltip__surface {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+  }
+
+  // IMAGE STYLING:
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  // BADGE STYLING:
+  .badge {
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.7rem;
+
+    &.protagonist,
+    &.co-protagonist,
+    &.supporting {
+      color: var(--mat-sys-primary);
+    }
+
+    &.antagonist,
+    &.catalyst,
+    &.unknown {
+      color: var(--mat-sys-on-surface);
+    }
+
+    &.protagonist {
+      background-color: var(--mat-sys-tertiary-container);
+    }
+
+    &.co-protagonist {
+      background-color: var(--color-nav-success);
+    }
+
+    &.antagonist {
+      background-color: var(--mat-sys-error-container);
+    }
+
+    &.catalyst {
+      background-color: var(--mat-sys-secondary-container);
+    }
+
+    &.supporting {
+      background-color: var(--color-neutral);
+    }
+
+    &.unknown {
+      background-color: var(--color-disabled);
+    }
+  }
+
+  // CHARACTER CARD & EMPTY LIST STYLING:
+  mat-card,
+  .empty-list {
+    max-width: 60rem;
+    border: 0.2rem solid var(--mat-sys-error);
+    border-radius: 0.5rem;
     transition: 1s ease;
   }
 
-  &:active {
-    filter: brightness(0.85);
-  }
-}
+  mat-card {
+    margin-top: 3.5rem;
 
-.mat-tooltip {
-  .mdc-tooltip__surface {
-    font-size: 1.4rem;
-    line-height: 1;
-  }
-}
+    &.list-card:hover {
+      border: none;
+      transition: 3s ease;
+    }
 
-// IMAGE STYLING:
-img {
-  width: 100%;
-  height: auto;
-}
-
-// BADGE STYLING:
-.badge {
-  font-size: 1.4rem;
-  font-weight: bold;
-  padding: 0.35em 0.7em;
-  border-radius: 0.7em;
-
-  &.protagonist,
-  &.co-protagonist,
-  &.supporting {
-    color: var(--mat-sys-primary);
-  }
-
-  &.antagonist,
-  &.catalyst,
-  &.unknown {
-    color: var(--mat-sys-on-surface);
-  }
-
-  &.protagonist {
-    background-color: var(--mat-sys-tertiary-container);
-  }
-
-  &.co-protagonist {
-    background-color: var(--color-nav-success);
-  }
-
-  &.antagonist {
-    background-color: var(--mat-sys-error-container);
-  }
-
-  &.catalyst {
-    background-color: var(--mat-sys-secondary-container);
-  }
-
-  &.supporting {
-    background-color: var(--color-neutral);
-  }
-
-  &.unknown {
-    background-color: var(--color-disabled);
-  }
-}
-
-// CHARACTER CARD & EMPTY LIST STYLING:
-.character-card,
-.empty-list {
-  max-width: 60rem;
-  border: 0.2rem solid var(--mat-sys-error);
-  border-radius: 0.5rem;
-  transition: 1s ease;
-}
-
-.character-card {
-  margin-top: 35px;
-
-  &.list-card:hover {
-    border: none;
-    transition: 3s ease;
-  }
-}
-
-.character-card.form,
-.character-card.saved,
-.empty-list {
-  background-color: var(--mat-sys-secondary-container);
-}
-
-.empty-list {
-  text-align: center;
-
-  h2,
-  h3 {
-    color: var(--mat-sys-tertiary);
-    text-align: center;
-  }
-
-  .content {
-    text-align: center;
-    margin-inline: 25px;
-  }
-
-  .footer {
-    background-color: var(--mat-sys-surface-container-lowest);
-
-    button {
-      margin-block: 1.5rem;
+    &.form,
+    &.saved {
+      background-color: var(--mat-sys-secondary-container);
     }
   }
-}
 
-// CARD FOOTER STYLING:
-.card-footer {
-  background-color: var(--mat-sys-surface-container-lowest);
-  padding-block: 0.5rem;
-  display: flex;
-  column-gap: 1.5rem;
-  justify-content: center;
+  .empty-list {
+    background-color: var(--mat-sys-secondary-container);
+    text-align: center;
+
+    h2,
+    h3 {
+      color: var(--mat-sys-tertiary);
+      text-align: center;
+    }
+
+    .content {
+      text-align: center;
+      margin-inline: 2.5rem;
+    }
+
+    .footer {
+      background-color: var(--mat-sys-surface-container-lowest);
+
+      button {
+        margin-block: 1.5rem;
+      }
+    }
+  }
+
+  // CARD FOOTER STYLING:
+  mat-card-footer {
+    background-color: var(--mat-sys-surface-container-lowest);
+    padding-block: 0.5rem 0;
+    display: flex;
+    column-gap: 1.5rem;
+    justify-content: center;
+
+    mat-card-actions {
+      display: flex;
+      gap: 10rem;
+    }
+  }
 }

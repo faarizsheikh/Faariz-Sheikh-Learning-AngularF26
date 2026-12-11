@@ -169,3 +169,11 @@ The chosen HEX colour is **#141313**, a very dark, mostly black-red colour
 that aligns with the application's dark horror theme and creates a subtle, 
 unsettling atmosphere. It relates to the themes of fear and blood,
 referencing Pennywise's red balloons and Georgie Denbrough's tragic fate.
+
+| Material Component | Place of Usage                                                                                    |
+|--------------------|---------------------------------------------------------------------------------------------------|
+| mat-button         | app, character-list, character-card, character-detail, character-form, page-not-found, saved-list |
+| mat-card           | character-card, character-detail, character-form, page-not-found, saved-list                      |
+| mat-icon           | character-list, character-card, character-detail, character-form, page-not-found, saved-list      |
+| mat-list           | saved-list                                                                                        |
+| mat-spinner        | app, character-list, character-detail                                                             |
