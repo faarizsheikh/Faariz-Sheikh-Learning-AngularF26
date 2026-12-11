@@ -30,6 +30,7 @@ import {
   MatCardHeader,
 } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -59,6 +60,7 @@ export class CharacterForm implements OnInit {
   private fb = inject(FormBuilder);
   private characterService = inject(CharacterService);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   // Reference to the first input field:
   private firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
@@ -266,6 +268,10 @@ export class CharacterForm implements OnInit {
       // Update the existing character:
       this.characterService.updateCharacter(updatedCharacter);
 
+      this.snackBar.open('Character updated.', 'Dismiss', {
+        duration: 3000,
+      });
+
       // Navigate back to the character details:
       void this.router.navigate(['/characters', id, 'view']);
 
@@ -301,6 +307,10 @@ export class CharacterForm implements OnInit {
 
     // Add the new character to the service:
     this.characterService.addCharacter(newCharacter);
+
+    this.snackBar.open('Character added.', 'Dismiss', {
+      duration: 3000,
+    });
 
     // Reset the form:
     this.characterForm.reset();

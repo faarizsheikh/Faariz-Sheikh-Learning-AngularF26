@@ -19,6 +19,7 @@ import {
 } from '@angular/material/card';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -45,16 +46,17 @@ import { MatIcon } from '@angular/material/icon';
   templateUrl: './character-detail.html',
 })
 export class CharacterDetail implements OnInit, OnDestroy {
-  id = input.required<string>(); // Receives the route parameter.
   private characterService = inject(CharacterService);
   private savedService = inject(SavedService);
+  isLoading = this.characterService.isLoading;
+  error = this.characterService.error;
+  private snackBar = inject(MatSnackBar);
 
   private openedAt = 0;
   private openedCharName = '';
 
   isFirst = input(false);
-  isLoading = this.characterService.isLoading;
-  error = this.characterService.error;
+  id = input.required<string>(); // Receives the route parameter.
 
   // Find the matching character; recalculate if id changes:
   character = computed(() =>
@@ -96,9 +98,16 @@ export class CharacterDetail implements OnInit, OnDestroy {
   // Toggle the saved state of the current character:
   protected toggleSaved(): void {
     const currentCharacter = this.character();
+    const wasSaved = this.isSaved();
 
     if (!currentCharacter) return;
 
     this.savedService.toggle(currentCharacter.id);
+
+    this.snackBar.open(
+      'Character ' + (wasSaved ? 'removed from' : 'added to') + ' saved list.',
+      'Dismiss',
+      { duration: 3000 },
+    );
   }
 }

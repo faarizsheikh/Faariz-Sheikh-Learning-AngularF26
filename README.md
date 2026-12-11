@@ -176,7 +176,7 @@ referencing Pennywise's red balloons and Georgie Denbrough's tragic fate.
 | mat-card           | character-card, character-detail, character-form, page-not-found, saved-list                      |
 | mat-icon           | character-list, character-card, character-detail, character-form, page-not-found, saved-list      |
 | mat-list           | saved-list                                                                                        |
-| mat-spinne         | app, character-list, character-detail                                                             |
+| mat-spinner        | app, character-list, character-detail                                                             |
 
 ### Pagination
 
@@ -187,4 +187,18 @@ individual pages of cast members. So, the application loads the complete charact
 list and uses Angular signals and a computed property to display characters 
 that which belong to the current page.
 
-My paginator supports these page sizes: 3, 6, and 9, 12, and 15 characters, and dynamically updates its page index and page size with the help of the `(page)` event.
+My paginator supports these page sizes: 3, 6, and 9, 12, and 15 characters, 
+and dynamically updates its page index and page size with the help of the `(page)` event.
+
+### Dialogs and Snack Bars
+
+I implemented an Angular Material confirmation dialog, replacing JavaScript's
+built-in `confirm()` function. The dialog receives its message through
+`MAT_DIALOG_DATA` and returns either `true` or `false`.
+
+The confirm-delete directive emits its `confirmed` output only when the dialog
+returns `true`. Closing the dialog using Escape or clicking outside of it does
+not trigger the deletion.
+
+Also, I implemented Angular Material snack bars to provide feedback after
+adding, editing, deleting, saving, and unsaving characters.

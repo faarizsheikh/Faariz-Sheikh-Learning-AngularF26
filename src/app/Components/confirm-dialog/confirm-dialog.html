@@ -1,0 +1,17 @@
+<!-- CONFIRM DIALOG COMPONENT TEMPLATE (confirm-dialog.component.html): -->
+
+<h2 mat-dialog-title>Confirm Action</h2>
+
+<mat-dialog-content>
+  <p>{{ data.message }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button class="reset-btn" matButton="outlined" [mat-dialog-close]="false">
+    <mat-icon>cancel</mat-icon>
+  </button>
+
+  <button class="submit-btn" matButton="filled" [mat-dialog-close]="true">
+    <mat-icon>check</mat-icon>
+  </button>
+</mat-dialog-actions>

@@ -55,7 +55,8 @@ export class CharacterCard {
   isFirst = input(false);
   isLast = input(false);
 
-  confirmDelMsg = 'Are you sure you want to remove this character?\nThis action cannot be undone.';
+  confirmDelMsg =
+    'Are you sure you want to remove this character?' + ' This action cannot be undone.';
 
   // Toggle button to emit the requested remove:
   protected removeCharacter(): void {

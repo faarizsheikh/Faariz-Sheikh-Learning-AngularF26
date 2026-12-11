@@ -15,6 +15,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -34,14 +35,17 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 export class CharacterList {
   private charactersService = inject(CharacterService);
   private preferencesService = inject(CharacterPreferencesService);
+  private snackBar = inject(MatSnackBar);
+
   aliveCharCount = this.charactersService.aliveCharCount;
   aliveCharPercentage = this.charactersService.aliveCharPercentage;
   characters = this.charactersService.charactersList;
   dataSource = this.charactersService.apiBaseUrl;
-  showSource = signal(false);
 
+  showSource = signal(false);
   pageIndex = signal(0);
   pageSize = signal(3);
+
   pageSizeOptions = [3, 6, 9, 12, 15];
 
   // Display only the characters belonging to the current page:
@@ -72,6 +76,10 @@ export class CharacterList {
   // Function to remove an item in the list and console a message about it:
   handleRemove(event: removeEvent): void {
     this.charactersService.removeCharacter(event.id);
+
+    this.snackBar.open(`${event.firstName} ${event.lastName} deleted.`, 'Dismiss', {
+      duration: 3000,
+    });
 
     console.log(
       `Character ${event.id}:
