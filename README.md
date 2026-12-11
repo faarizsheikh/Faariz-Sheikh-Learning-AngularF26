@@ -176,4 +176,15 @@ referencing Pennywise's red balloons and Georgie Denbrough's tragic fate.
 | mat-card           | character-card, character-detail, character-form, page-not-found, saved-list                      |
 | mat-icon           | character-list, character-card, character-detail, character-form, page-not-found, saved-list      |
 | mat-list           | saved-list                                                                                        |
-| mat-spinner        | app, character-list, character-detail                                                             |
+| mat-spinne         | app, character-list, character-detail                                                             |
+
+### Pagination
+
+I implemented **client-side pagination** where I used Angular Material's `mat-paginator`.
+
+The TMDB movie credits API does not provide pagination parameters for retrieving 
+individual pages of cast members. So, the application loads the complete character 
+list and uses Angular signals and a computed property to display characters 
+that which belong to the current page.
+
+My paginator supports these page sizes: 3, 6, and 9, 12, and 15 characters, and dynamically updates its page index and page size with the help of the `(page)` event.
