@@ -8,6 +8,29 @@
   border-radius: 0.8em;
   box-shadow: 0 0.4em 1.2em #4a1018;
 
+  /* NAVIGATION CONTAINER: */
+  .navigation-container {
+    background-color: transparent;
+    overflow: visible;
+
+    mat-sidenav {
+      background-color: #110f10;
+      border-right: 0.2em solid #4a1018;
+      padding: 1em;
+
+      mat-nav-list {
+        a {
+          color: #ffffff;
+          font-size: 1.6rem;
+        }
+      }
+    }
+
+    mat-sidenav-content {
+      background-color: transparent;
+    }
+  }
+
   /* GLOBAL ERROR BANNER: */
   .global-error-banner {
     display: flex;
@@ -23,22 +46,26 @@
 
     p {
       margin: 0;
+      width: auto;
+    }
+
+    /* DISMISS BUTTON: */
+    .dismiss-btn {
+      padding: 8px 14px;
+      margin: 0;
+      min-width: 4rem;
+      background-color: #c1121f;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
     }
   }
 
-  /* DISMISS BUTTON: */
-  .dismiss-btn {
-    padding: 8px 14px;
-    background-color: #c1121f;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-
-  // NAVBAR STYLING:
-  .navbar {
+  /* NAVIGATION TOOLBAR: */
+  .app-toolbar {
     background-color: #110f10;
+    color: #ffffff;
     border: 0.2em solid #4a1018;
     border-radius: 0.8em;
     padding-inline: 1.5em;
@@ -47,8 +74,39 @@
     justify-content: space-between;
     flex-wrap: wrap;
 
-    p {
+    /* APPLICATION TITLE: */
+    .toolbar-title {
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    /* TOOLBAR SPACER: */
+    .toolbar-spacer {
+      flex: 1 1 auto;
+    }
+
+    /* DESKTOP NAVIGATION LINKS: */
+    .toolbar-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      a {
+        color: #ffffff;
+        font-size: 1.5rem;
+      }
+    }
+
+    /* EDITING STATUS: */
+    .editing-status {
       width: auto;
+      font-size: 1.4rem;
+      margin-inline: 1em;
+
+      strong {
+        color: #ffffff;
+      }
 
       span.locked {
         color: #c1121f;
@@ -59,13 +117,49 @@
       }
     }
 
+    /* TOOLBAR BUTTONS: */
     button {
-      margin-block: 1em;
+      margin: 0;
+    }
+
+    .toggle-btn {
+      background-color: #4a1018;
+
+      &:hover {
+        background-color: #c1121f;
+      }
     }
   }
 
+  /* FOOTER: */
   footer {
     background-color: #000000;
     text-align: center;
+
+    p {
+      margin: 0;
+      padding: 1em;
+      width: auto;
+    }
+  }
+}
+
+/* RESPONSIVE NAVIGATION: */
+@media (max-width: 600px) {
+  .container {
+    padding: 1em;
+
+    .app-toolbar {
+      padding-inline: 0.8em;
+
+      .toolbar-title {
+        font-size: 1.6rem;
+      }
+
+      .editing-status {
+        font-size: 1.2rem;
+        margin-inline: 0.5em;
+      }
+    }
   }
 }

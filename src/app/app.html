@@ -1,61 +1,87 @@
 <!-- ROOT COMPONENT TEMPLATE (app.html): -->
 
 <div class="container">
-  <!-- GLOBAL ERROR BANNER: -->
-  @if (errorService.errorMessage(); as message) {
-    <div class="global-error-banner" role="alert">
-      <p>{{ message }}</p>
+  <mat-sidenav-container class="navigation-container">
+    <!-- PHONE NAVIGATION: -->
+    <mat-sidenav #sidenav mode="over">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/characters" (click)="sidenav.close()"> Characters </a>
 
-      <button
-        matButton
-        aria-label="Dismiss this error message."
-        class="dismiss-btn"
-        (click)="errorService.clearError()"
-      >
-        <mat-icon>close</mat-icon>
-      </button>
-    </div>
-  }
+        <a mat-list-item routerLink="/saved" (click)="sidenav.close()"> Saved Characters </a>
+      </mat-nav-list>
+    </mat-sidenav>
 
-  <header>
-    <h1>IT: Chapter One (2017)</h1>
+    <mat-sidenav-content>
+      <!-- GLOBAL ERROR BANNER: -->
+      @if (errorService.errorMessage(); as message) {
+        <div class="global-error-banner" role="alert">
+          <p>{{ message }}</p>
 
-    <nav class="navbar">
-      <!-- EDITING STATUS: -->
-      @if (error()) {
-        <p>Cannot see saved characters or toggle editing at this time.</p>
-      } @else {
-        <p>
-          <strong>Editing:</strong>
-          <span [class]="editGuardService.guardEnabled() ? 'locked' : 'unlocked'">
-            {{ editGuardService.guardEnabled() ? 'Locked' : 'Unlocked' }}
-          </span>
-        </p>
-
-        <button
-          matButton
-          aria-label="Toggle between locking and locking the ability to edit information."
-          class="toggle-btn"
-          (click)="editGuardService.toggleGuard()"
-        >
-          <mat-icon>{{ editGuardService.guardEnabled() ? 'lock' : 'lock_open' }}</mat-icon>
-        </button>
-
-        <p>
-          <a routerLink="/saved">Saved Characters</a>
-        </p>
+          <button
+            matButton
+            aria-label="Dismiss this error message."
+            class="dismiss-btn"
+            (click)="errorService.clearError()"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
       }
 
-      <!-- GLOBAL LOADING INDICATOR: -->
-      @if (loadingService.isLoading()) {
-        <p class="loading-indicator" role="status"><mat-spinner></mat-spinner></p>
-      }
-    </nav>
-  </header>
+      <header>
+        <mat-toolbar class="app-toolbar">
+          <!-- PHONE MENU BUTTON: -->
+          @if (isHandset()) {
+            <button matIconButton aria-label="Open navigation menu." (click)="sidenav.open()">
+              <mat-icon>menu</mat-icon>
+            </button>
+          }
 
-  <router-outlet />
+          <span class="toolbar-title">IT: Chapter One (2017)</span>
 
-  <footer>
-    <p id="copyright-notice">© {{ currentYear }} Faariz Haider Sheikh</p>
-  </footer>
+          <span class="toolbar-spacer"></span>
+
+          <!-- DESKTOP NAVIGATION: -->
+          @if (!isHandset()) {
+            <nav class="toolbar-links" aria-label="Main navigation">
+              <a matButton routerLink="/characters">Characters</a>
+              <a matButton routerLink="/saved">Saved Characters</a>
+            </nav>
+          }
+
+          <!-- EDITING STATUS: -->
+          @if (error()) {
+            <p class="editing-status">Editing unavailable</p>
+          } @else {
+            <p class="editing-status">
+              <strong>Editing:</strong>
+              <span [class]="editGuardService.guardEnabled() ? 'locked' : 'unlocked'">
+                {{ editGuardService.guardEnabled() ? 'Locked' : 'Unlocked' }}
+              </span>
+            </p>
+
+            <button
+              matButton
+              aria-label="Toggle between locking and unlocking the ability to edit information."
+              class="toggle-btn"
+              (click)="editGuardService.toggleGuard()"
+            >
+              <mat-icon>{{ editGuardService.guardEnabled() ? 'lock' : 'lock_open' }}</mat-icon>
+            </button>
+          }
+
+          <!-- GLOBAL LOADING INDICATOR: -->
+          @if (loadingService.isLoading()) {
+            <mat-spinner diameter="24"></mat-spinner>
+          }
+        </mat-toolbar>
+      </header>
+
+      <router-outlet />
+
+      <footer>
+        <p id="copyright-notice">© {{ currentYear }} Faariz Haider Sheikh</p>
+      </footer>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
 </div>

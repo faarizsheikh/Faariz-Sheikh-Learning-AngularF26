@@ -202,3 +202,24 @@ not trigger the deletion.
 
 Also, I implemented Angular Material snack bars to provide feedback after
 adding, editing, deleting, saving, and unsaving characters.
+
+### Responsive Navigation
+
+I implemented responsive navigation using Angular CDK's BreakpointObserver
+and the Handset breakpoint. The breakpoint result is converted into an
+Angular signal using `toSignal()`.
+
+On desktop screens, navigation links appear directly in the Material toolbar.
+On phone-sized screens, the links are hidden and replaced with a menu button
+that opens a Material sidenav in `over` mode. Selecting a navigation link
+automatically closes the sidenav.
+
+**Phone layout:**
+
+![Phone navigation](src/Assets/phone-appearance.png)
+
+![Phone navigation](src/Assets/phone-appearance-NAVOPEN.png)
+
+**Desktop layout:**
+
+![Desktop navigation](src/Assets/wide-appearance.png)
