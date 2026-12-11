@@ -29,12 +29,12 @@
       </div>
       <div class="footer">
         <button
-          aria-label="Retry loading information."
           matButton
+          aria-label="Retry loading information."
           class="retry-btn"
           (click)="retryLoad()"
         >
-          <mat-icon>redo</mat-icon>
+          <mat-icon>refresh</mat-icon>
         </button>
       </div>
     </div>
@@ -56,8 +56,8 @@
 
     <div class="controls">
       <button
-        aria-label="Add a new character."
         matButton
+        aria-label="Add a new character."
         class="add-btn"
         routerLink="/characters/add"
       >
@@ -81,7 +81,7 @@
     </div>
 
     @for (
-      character of sortedCharacters();
+      character of paginatedChars();
       track character.id;
       let even = $even, odd = $odd, first = $first, last = $last
     ) {
@@ -91,8 +91,8 @@
         [class.odd]="odd"
         [class.first]="first"
         [class.last]="last"
-        [isFirst]="first"
-        [isLast]="last"
+        [isFirst]="pageIndex() === 0 && first"
+        [isLast]="pageIndex() === Math.ceil(sortedCharacters().length / pageSize()) - 1 && last"
         (removeEvent)="handleRemove($event)"
         cardHighlightColor="#b8a45a"
       ></app-character-card>
@@ -105,5 +105,14 @@
         </div>
       </div>
     }
+    <mat-paginator
+      class="paginator"
+      [length]="sortedCharacters().length"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+      aria-label="Select a page of characters."
+    ></mat-paginator>
   }
 </div>

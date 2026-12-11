@@ -104,25 +104,25 @@
   <mat-card-footer class="card-footer">
     <mat-card-actions>
       <button
-        aria-label="Return to the main page."
         matButton
+        aria-label="Return to the main page."
         class="back-btn"
         routerLink="/characters"
       >
-        <mat-icon>arrow_back</mat-icon>
+        <mat-icon>home</mat-icon>
       </button>
       @if (!isLoading() && !error() && character(); as c) {
         <button
-          aria-label="Edit this character's details."
           matButton
+          aria-label="Edit this character's details."
           class="edit-btn"
           [routerLink]="['/characters', c.id, 'edit']"
         >
           <mat-icon>edit</mat-icon>
         </button>
         <button
-          aria-label="Save this character to the saved character's list."
           matButton
+          aria-label="Save this character to the saved character's list."
           class="toggle-btn"
           type="button"
           (click)="toggleSaved()"

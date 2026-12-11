@@ -60,8 +60,8 @@
   <mat-card-footer class="card-footer">
     <mat-card-actions>
       <button
-        aria-label="Delete this character from list."
         matButton
+        aria-label="Delete this character from list."
         class="delete-btn"
         type="button"
         [appConfirm]="confirmDelMsg"
@@ -70,16 +70,16 @@
         <mat-icon>delete</mat-icon>
       </button>
       <button
-        aria-label="View this character's details."
         matButton
+        aria-label="View this character's details."
         class="view-btn"
         [routerLink]="['/characters', character().id, 'view']"
       >
-        <mat-icon>remove_red_eye</mat-icon>
+        <mat-icon>visibility</mat-icon>
       </button>
       <button
-        aria-label="Edit this character's details."
         matButton
+        aria-label="Edit this character's details."
         class="edit-btn"
         [routerLink]="['/characters', character().id, 'edit']"
       >

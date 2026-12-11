@@ -7,8 +7,8 @@
       <p>{{ message }}</p>
 
       <button
-        aria-label="Dismiss this error message."
         matButton
+        aria-label="Dismiss this error message."
         class="dismiss-btn"
         (click)="errorService.clearError()"
       >
@@ -33,12 +33,12 @@
         </p>
 
         <button
-          aria-label="Toggle between locking and locking the ability to edit information."
           matButton
+          aria-label="Toggle between locking and locking the ability to edit information."
           class="toggle-btn"
           (click)="editGuardService.toggleGuard()"
         >
-          <mat-icon>{{ editGuardService.guardEnabled() ? 'lock_open' : 'lock' }}</mat-icon>
+          <mat-icon>{{ editGuardService.guardEnabled() ? 'lock' : 'lock_open' }}</mat-icon>
         </button>
 
         <p>

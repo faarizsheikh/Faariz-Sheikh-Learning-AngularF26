@@ -8,6 +8,7 @@ import { SavedService } from '../../Shared/Services/saved-service';
 import { TitleCasePipe } from '@angular/common';
 import { MatCard, MatCardContent, MatCardFooter, MatCardHeader } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 @Component({
   imports: [
@@ -18,6 +19,7 @@ import { MatIcon } from '@angular/material/icon';
     MatCardContent,
     MatCardFooter,
     MatIcon,
+    MatButton,
   ],
   selector: 'app-saved-list',
   styleUrl: './saved-list.scss',

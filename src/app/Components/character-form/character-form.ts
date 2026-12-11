@@ -17,12 +17,18 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { CharacterService } from '../../Shared/Services/character-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Character } from '../../Shared/Models/character-data';
 import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatButton } from '@angular/material/button';
-import { MatCard, MatCardContent, MatCardFooter, MatCardHeader } from '@angular/material/card';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardContent,
+  MatCardFooter,
+  MatCardHeader,
+} from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
@@ -41,6 +47,8 @@ import { MatIcon } from '@angular/material/icon';
     MatCardContent,
     MatCardFooter,
     MatIcon,
+    MatCardActions,
+    RouterLink,
   ],
   selector: 'app-character-form',
   styleUrl: './character-form.scss',

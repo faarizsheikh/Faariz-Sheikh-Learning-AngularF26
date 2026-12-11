@@ -282,24 +282,35 @@
 
       <!-- FORM SUBMISSION: -->
       <mat-card-footer class="card-footer">
-        <button
-          aria-label="Submit the form."
-          matButton="filled"
-          class="submit-btn"
-          type="submit"
-          [disabled]="characterForm.invalid || characterForm.pristine"
-        >
-          <mat-icon>{{ id() ? 'save' : 'check' }}</mat-icon>
-        </button>
-        <button
-          aria-label="Reset the form."
-          matButton="outlined"
-          class="reset-btn"
-          type="reset"
-          [disabled]="characterForm.pristine"
-        >
-          <mat-icon>undo</mat-icon>
-        </button>
+        <mat-card-actions>
+          <button
+            matButton
+            aria-label="Return to the main page."
+            class="back-btn"
+            routerLink="/characters"
+          >
+            <mat-icon>home</mat-icon>
+          </button>
+
+          <button
+            aria-label="Submit the form."
+            matButton="filled"
+            class="submit-btn"
+            type="submit"
+            [disabled]="characterForm.invalid || characterForm.pristine"
+          >
+            <mat-icon>{{ id() ? 'save' : 'check' }}</mat-icon>
+          </button>
+          <button
+            aria-label="Reset the form."
+            matButton="outlined"
+            class="reset-btn"
+            type="reset"
+            [disabled]="characterForm.pristine"
+          >
+            <mat-icon>restore</mat-icon>
+          </button>
+        </mat-card-actions>
       </mat-card-footer>
     </form>
   </mat-card-content>

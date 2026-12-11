@@ -14,6 +14,7 @@ import { compactNumberPipe } from '../../Shared/Pipes/compact-number-pipe';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 
 @Component({
   imports: [
@@ -24,6 +25,7 @@ import { MatIcon } from '@angular/material/icon';
     MatProgressSpinner,
     MatButton,
     MatIcon,
+    MatPaginator,
   ],
   selector: 'app-character-list',
   styleUrl: './character-list.scss',
@@ -36,8 +38,23 @@ export class CharacterList {
   aliveCharPercentage = this.charactersService.aliveCharPercentage;
   characters = this.charactersService.charactersList;
   dataSource = this.charactersService.apiBaseUrl;
-
   showSource = signal(false);
+
+  pageIndex = signal(0);
+  pageSize = signal(3);
+  pageSizeOptions = [3, 6, 9, 12, 15];
+
+  // Display only the characters belonging to the current page:
+  paginatedChars = computed(() => {
+    const startIndex = this.pageIndex() * this.pageSize();
+    return this.sortedCharacters().slice(startIndex, startIndex + this.pageSize());
+  });
+
+  // Handle changes to the paginator:
+  protected onPageChange(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+  }
 
   toggleSource() {
     this.showSource.update((value) => !value);
@@ -85,6 +102,9 @@ export class CharacterList {
 
     if (value === 'default' || value === 'name-asc' || value === 'name-desc') {
       this.preferencesService.setSortOrder(value as SortOrder);
+      this.pageIndex.set(0);
     }
   }
+
+  protected readonly Math = Math;
 }
